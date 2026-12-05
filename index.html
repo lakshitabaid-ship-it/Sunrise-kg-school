@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunrise Nursery &amp; KG School · Learn, Play, Grow · Hebbaliagasi, Dharwad</title>
+  <meta name="description" content="Sunrise Nursery & KG School is an independent preschool in Hebbaliagasi, Dharwad, Karnataka, caring for children aged 2 to 6 since 2013. Learn, Play, Grow.">
+  <meta name="theme-color" content="#F6D77A">
+
+  <!-- Favicon: a little painted sun, drawn as inline SVG so no image file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg stroke='%23E2A23B' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 6v8M11 15l6 6M53 15l-6 6M4 36h8M52 36h8'/%3E%3C/g%3E%3Ccircle cx='32' cy='38' r='15' fill='%23F6D77A' stroke='%23C9923A' stroke-width='2'/%3E%3Cpath d='M6 56h52' stroke='%23A9BF96' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts (the site falls back to system fonts if these cannot load) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     SHARED SVG DEFINITIONS
+     Watercolour filters, gradients, flowers and small icons that are
+     reused across the whole page. Nothing here is displayed by itself.
+     ===================================================================== -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Main watercolour filter: wobbly hand-painted edges + pigment blooms + darker pooled edges -->
+    <filter id="wc" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="3" seed="11" result="blot"/>
+      <feColorMatrix in="blot" type="matrix" values="0 0 0 0 1  0 0 0 0 0.99  0 0 0 0 0.95  -1.2 0 0 0 0.5" result="paperSpots"/>
+      <feComposite in="paperSpots" in2="shape" operator="in" result="spots"/>
+      <feGaussianBlur in="shape" stdDeviation="2.2" result="soft"/>
+      <feComposite in="shape" in2="soft" operator="out" result="edge"/>
+      <feColorMatrix in="edge" type="matrix" values="0.8 0 0 0 0  0 0.74 0 0 0  0 0 0.7 0 0  0 0 0 0.85 0" result="edgeDark"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="spots"/><feMergeNode in="edgeDark"/></feMerge>
+    </filter>
+    <!-- Lighter version for small or moving objects -->
+    <filter id="wc-soft" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Soft cloud edges -->
+    <filter id="wc-cloud" x="-20%" y="-30%" width="140%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="2" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4F0F6"/>
+      <stop offset="1" stop-color="#A7C9DF"/>
+    </linearGradient>
+    <radialGradient id="door-glow" cx="0.5" cy="0.65" r="0.7">
+      <stop offset="0" stop-color="#FFFBE8"/>
+      <stop offset="0.6" stop-color="#FBE6A6"/>
+      <stop offset="1" stop-color="#EFC56B"/>
+    </radialGradient>
+    <linearGradient id="room-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9CDE3"/>
+      <stop offset="0.7" stop-color="#E3EFF3"/>
+      <stop offset="1" stop-color="#F6EFD8"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF6D2" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFF6D2" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Railing balusters for the balcony -->
+    <pattern id="balusters" x="286" y="343" width="18" height="32" patternUnits="userSpaceOnUse">
+      <rect x="6" y="0" width="6" height="32" rx="2" fill="#FFF8E6" stroke="#B48A5E" stroke-width="1"/>
+    </pattern>
+    <!-- Little hand-painted flowers along the compound wall -->
+    <pattern id="wall-flowers" x="0" y="566" width="90" height="44" patternUnits="userSpaceOnUse">
+      <g opacity="0.75">
+        <circle cx="16" cy="16" r="4" fill="#E3A9A9"/><circle cx="24" cy="16" r="4" fill="#E3A9A9"/>
+        <circle cx="20" cy="11" r="4" fill="#E3A9A9"/><circle cx="20" cy="21" r="4" fill="#E3A9A9"/>
+        <circle cx="20" cy="16" r="2.6" fill="#F2C75C"/>
+        <path d="M58 30 q6 -10 12 0" fill="none" stroke="#8AA67C" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="64" cy="22" r="3.4" fill="#B9D4E6"/>
+      </g>
+    </pattern>
+    <!-- Wallpaper dots for the reception -->
+    <pattern id="wallpaper" x="0" y="0" width="64" height="64" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="14" r="3" fill="#E3A9A9"/>
+      <circle cx="44" cy="46" r="3" fill="#A9BF96"/>
+      <path d="M40 12 l2 4 4 .5 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.5z" fill="#F2C75C"/>
+    </pattern>
+
+    <!-- A child's handprint (fill colour comes from where it is used) -->
+    <g id="handprint">
+      <ellipse cx="0" cy="6" rx="10" ry="11"/>
+      <ellipse cx="-13" cy="3" rx="3.5" ry="7" transform="rotate(-40 -13 3)"/>
+      <ellipse cx="-8" cy="-10" rx="3.5" ry="7.5" transform="rotate(-12 -8 -10)"/>
+      <ellipse cx="-1" cy="-13" rx="3.6" ry="8"/>
+      <ellipse cx="6" cy="-11.5" rx="3.4" ry="7.5" transform="rotate(10 6 -11.5)"/>
+      <ellipse cx="12" cy="-6" rx="3" ry="6" transform="rotate(25 12 -6)"/>
+    </g>
+
+    <!-- Garden flowers (each one is drawn from its base at 0,0 upwards) -->
+    <g id="fl-five">
+      <path d="M0 0 Q-3 -18 0 -36" fill="none" stroke="#7E9C70" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-7" cy="-15" rx="7" ry="3.2" fill="#8AA67C" transform="rotate(-30 -7 -15)"/>
+      <circle cx="0" cy="-46" r="6.5"/><circle cx="7.5" cy="-40" r="6.5"/><circle cx="-7.5" cy="-40" r="6.5"/>
+      <circle cx="4.5" cy="-32.5" r="6.5"/><circle cx="-4.5" cy="-32.5" r="6.5"/>
+      <circle cx="0" cy="-39" r="4.2" fill="#F2C75C"/>
+    </g>
+    <g id="fl-tulip">
+      <path d="M0 0 Q2 -16 0 -30" fill="none" stroke="#7E9C70" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 -4 Q12 -14 9 -26 Q2 -16 0 -10z" fill="#8AA67C"/>
+      <path d="M-9 -44 Q-10 -30 0 -28 Q10 -30 9 -44 L4.5 -38 L0 -46 L-4.5 -38z"/>
+    </g>
+    <g id="fl-daisy">
+      <path d="M0 0 Q3 -14 0 -30" fill="none" stroke="#7E9C70" stroke-width="2.6" stroke-linecap="round"/>
+      <g fill="#FFFDF6" stroke="#E6D9BE" stroke-width="0.8">
+        <ellipse cx="0" cy="-46" rx="3.4" ry="7"/><ellipse cx="0" cy="-30" rx="3.4" ry="7"/>
+        <ellipse cx="-8" cy="-38" rx="7" ry="3.4"/><ellipse cx="8" cy="-38" rx="7" ry="3.4"/>
+        <ellipse cx="-5.6" cy="-43.6" rx="3.2" ry="6.4" transform="rotate(-45 -5.6 -43.6)"/>
+        <ellipse cx="5.6" cy="-43.6" rx="3.2" ry="6.4" transform="rotate(45 5.6 -43.6)"/>
+        <ellipse cx="-5.6" cy="-32.4" rx="3.2" ry="6.4" transform="rotate(45 -5.6 -32.4)"/>
+        <ellipse cx="5.6" cy="-32.4" rx="3.2" ry="6.4" transform="rotate(-45 5.6 -32.4)"/>
+      </g>
+      <circle cx="0" cy="-38" r="4.4" fill="#F2C75C"/>
+    </g>
+    <g id="fl-lavender">
+      <path d="M0 0 Q-1 -20 0 -46" fill="none" stroke="#7E9C70" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-48" rx="3.4" ry="5"/><ellipse cx="-3" cy="-41" rx="3.4" ry="5"/>
+      <ellipse cx="3" cy="-36" rx="3.4" ry="5"/><ellipse cx="-2.5" cy="-30" rx="3.2" ry="4.6"/>
+      <ellipse cx="2.5" cy="-25" rx="3" ry="4.2"/>
+    </g>
+
+    <!-- ===== Small painted icons used inside the information panels ===== -->
+    <symbol id="i-sun" viewBox="0 0 48 48"><g stroke="#E2A23B" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g><circle cx="24" cy="24" r="10" fill="#F6D77A" stroke="#C9923A" stroke-width="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 41S6 30 6 18c0-6 4.5-10 9.5-10 4 0 7 2.5 8.5 5.5C25.5 10.5 28.5 8 32.5 8 37.5 8 42 12 42 18c0 12-18 23-18 23z" fill="#E8B0AE" stroke="#A8615E" stroke-width="2" stroke-linejoin="round"/><path d="M13 17c0-3 2-5 4-5.5" fill="none" stroke="#FFF4EC" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 13C18 9 11 9 5 11v26c6-2 13-2 19 2 6-4 13-4 19-2V11c-6-2-13-2-19 2z" fill="#FBF5E6" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M6.5 12.2c6-1.5 11.5-1 17 1.6V38c-5.5-3-11-3.4-17-1.8z" fill="#B9D4E6" opacity=".75"/><path d="M24 13v26" stroke="#7A5C45" stroke-width="2"/><path d="M29 19h9M29 24h9M29 29h6" stroke="#C98585" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 48 48"><path d="M24 6C12 6 4 14 4 24s8 18 18 18c4 0 5-3 3-6-2-3 0-6 4-6h5c6 0 10-4 10-9 0-9-9-15-20-15z" fill="#F7E3BC" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14" cy="21" r="4" fill="#E38C8C"/><circle cx="22" cy="13" r="4" fill="#F2C75C"/><circle cx="32" cy="14" r="4" fill="#86AFCB"/><circle cx="37" cy="22" r="3.5" fill="#8AA67C"/><circle cx="15" cy="32" r="3" fill="#FFFBF2" stroke="#7A5C45" stroke-width="1.5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 48 48"><path d="M18 34V13l20-5v21" fill="none" stroke="#7A5C45" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 13l20-5v5l-20 5z" fill="#9F8BBF"/><ellipse cx="13.5" cy="34.5" rx="5.5" ry="4.5" fill="#C9B6DD" stroke="#7A5C45" stroke-width="2"/><ellipse cx="33.5" cy="29.5" rx="5.5" ry="4.5" fill="#C9B6DD" stroke="#7A5C45" stroke-width="2"/></symbol>
+    <symbol id="i-dance" viewBox="0 0 48 48"><path d="M7 41c6-14 14-4 20-14s-2-18 12-19" fill="none" stroke="#E3A9A9" stroke-width="6" stroke-linecap="round"/><path d="M7 41c6-14 14-4 20-14s-2-18 12-19" fill="none" stroke="#B97474" stroke-width="1.4" stroke-linecap="round"/><path d="M37 28l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#F6D77A" stroke="#C9923A" stroke-width="1"/></symbol>
+    <symbol id="i-story" viewBox="0 0 48 48"><path d="M8 10h24a6 6 0 0 1 6 6v24H14a6 6 0 0 1-6-6z" fill="#C9B6DD" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 40a6 6 0 0 1 0-12h24" fill="#FBF5E6" stroke="#7A5C45" stroke-width="2.2"/><path d="M23 15l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4z" fill="#F6D77A"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><use href="#handprint" x="24" y="26" fill="#F4C29F" stroke="#B9805A" stroke-width="1.2"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#B9D4E6" stroke="#7A5C45" stroke-width="2.2"/><path d="M9 20c10 4 20 4 30-2M11 32c8-6 18-8 28-4" fill="none" stroke="#E3A9A9" stroke-width="4" stroke-linecap="round"/><path d="M24 8c-4 10-4 22 0 32" fill="none" stroke="#F2C75C" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-diya" viewBox="0 0 48 48"><path d="M24 30c-5-5-3-11 0-18 3 7 5 13 0 18z" fill="#F6C454" stroke="#D98B3A" stroke-width="1.5"/><path d="M24 27c-1.6-2-1-4.5 0-7 1 2.5 1.6 5 0 7z" fill="#FFF6D2"/><path d="M6 30h36c-2 8-9 12-18 12S8 38 6 30z" fill="#E0997A" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 34h24" stroke="#F4C29F" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M9 39C9 20 24 9 41 8c0 17-12 31-32 31z" fill="#A9BF96" stroke="#56704C" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 39C18 30 26 22 34 15" fill="none" stroke="#56704C" stroke-width="2" stroke-linecap="round"/><path d="M5 44c2-2 4-4 6-5" stroke="#56704C" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-drops" viewBox="0 0 48 48"><path d="M14 8c5 8 9 12 9 17a9 9 0 0 1-18 0c0-5 4-9 9-17z" fill="#E38C8C" stroke="#7A5C45" stroke-width="1.8"/><path d="M34 6c5 8 9 12 9 17a9 9 0 0 1-18 0c0-5 4-9 9-17z" fill="#F2C75C" stroke="#7A5C45" stroke-width="1.8"/><path d="M24 22c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z" fill="#86AFCB" stroke="#7A5C45" stroke-width="1.8"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 48 48"><path d="M10 6v38" stroke="#7A5C45" stroke-width="3" stroke-linecap="round"/><rect x="11" y="8" width="30" height="7" fill="#EBA56C"/><rect x="11" y="15" width="30" height="7" fill="#FFFBF2"/><rect x="11" y="22" width="30" height="7" fill="#8AAE7A"/><circle cx="26" cy="18.5" r="2.6" fill="none" stroke="#5B6FA0" stroke-width="1.2"/><rect x="11" y="8" width="30" height="21" fill="none" stroke="#7A5C45" stroke-width="1.6"/></symbol>
+    <symbol id="i-milk" viewBox="0 0 48 48"><path d="M16 6h16v6l4 7v21a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V19l4-7z" fill="#FFFDF6" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 24h24v10H12z" fill="#B9D4E6"/><path d="M16 12h16" stroke="#7A5C45" stroke-width="2"/><circle cx="24" cy="29" r="3" fill="#FFFDF6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#FBF5E6" stroke="#C9923A" stroke-width="3"/><path d="M24 13v11l7 5" fill="none" stroke="#7A5C45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#7A5C45"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="32" rx="4" fill="#FBF5E6" stroke="#7A5C45" stroke-width="2.2"/><path d="M6 14a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v6H6z" fill="#E3A9A9"/><path d="M15 6v8M33 6v8" stroke="#7A5C45" stroke-width="2.6" stroke-linecap="round"/><g fill="#A9BF96"><rect x="12" y="25" width="6" height="5" rx="1"/><rect x="21" y="25" width="6" height="5" rx="1"/><rect x="30" y="25" width="6" height="5" rx="1"/><rect x="12" y="33" width="6" height="5" rx="1"/><rect x="21" y="33" width="6" height="5" rx="1" fill="#F2C75C"/></g></symbol>
+    <symbol id="i-auto" viewBox="0 0 48 48"><path d="M5 35V24C5 15 11 11 19 11h9c8 0 12 5 13 12l2 8v4z" fill="#F2C75C" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 23C7 15 12 12 19 12h9c6 0 10 4 11 11z" fill="#8AA67C"/><path d="M12 23v-6h8v6zM24 23v-6h7l2 6z" fill="#FBF5E6"/><circle cx="13" cy="36" r="5" fill="#6E5847"/><circle cx="13" cy="36" r="2" fill="#FBF5E6"/><circle cx="36" cy="36" r="5" fill="#6E5847"/><circle cx="36" cy="36" r="2" fill="#FBF5E6"/></symbol>
+    <symbol id="i-board" viewBox="0 0 48 48"><path d="M12 36l-5 9M36 36l5 9" stroke="#8E6A48" stroke-width="3" stroke-linecap="round"/><rect x="5" y="7" width="38" height="29" rx="3" fill="#6F8C62" stroke="#8E6A48" stroke-width="3"/><path d="M11 19c2-4 4-4 5 0s3 4 5 0M25 15h12M25 21h9M11 27h20" fill="none" stroke="#FFFBF2" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 48 48"><rect x="5" y="26" width="17" height="17" rx="2" fill="#E3A9A9" stroke="#7A5C45" stroke-width="2"/><rect x="24" y="26" width="17" height="17" rx="2" fill="#B9D4E6" stroke="#7A5C45" stroke-width="2"/><rect x="14" y="8" width="17" height="17" rx="2" fill="#F2C75C" stroke="#7A5C45" stroke-width="2" transform="rotate(-6 22 16)"/><path d="M10 31l7 7M17 31l-7 7M32.5 30v9M28 34.5h9" stroke="#FFFBF2" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="16" rx="5" fill="#B9D4E6" stroke="#7A5C45" stroke-width="2.2"/><rect x="9" y="24" width="30" height="7" rx="3" fill="#86AFCB" stroke="#7A5C45" stroke-width="2.2"/><path d="M13 31v12M35 31v12M15 22v2M33 22v2" stroke="#7A5C45" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-crayons" viewBox="0 0 48 48"><g stroke="#7A5C45" stroke-width="1.8" stroke-linejoin="round"><path d="M8 40V16l4-8 4 8v24z" fill="#E38C8C"/><path d="M20 42V14l4-8 4 8v28z" fill="#F2C75C"/><path d="M32 40V16l4-8 4 8v24z" fill="#86AFCB"/></g><path d="M8 22h8M20 20h8M32 22h8M8 34h8M20 36h8M32 34h8" stroke="#FFFBF2" stroke-width="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48"><path d="M24 6C13 6 5 13 5 22c0 5 2.5 9 6.5 12L9 43l10-5c1.6.4 3.3.6 5 .6 11 0 19-7 19-16.6S35 6 24 6z" fill="#A9BF96" stroke="#56704C" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="22" r="2.6" fill="#FFFBF2"/><circle cx="24" cy="22" r="2.6" fill="#FFFBF2"/><circle cx="32" cy="22" r="2.6" fill="#FFFBF2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 48 48"><path d="M14 6l6 1 3 9-4 4c2 5 5 8 10 10l4-4 9 3 1 6c0 4-3 7-7 7C20 42 6 28 6 13c0-4 4-7 8-7z" fill="#F4C29F" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44S9 28 9 18a15 15 0 0 1 30 0c0 10-15 26-15 26z" fill="#E3A9A9" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="18" r="6" fill="#FFFBF2" stroke="#7A5C45" stroke-width="1.8"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 48 48"><path d="M10 5h20l9 9v29H10z" fill="#FFFBF2" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 5v9h9" fill="#F7E3BC" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 22h16M16 28h16M16 34h10" stroke="#A9BF96" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="32" rx="3" fill="#FBEAB0" stroke="#7A5C45" stroke-width="2" transform="rotate(-4 24 25)"/><circle cx="24" cy="10" r="4" fill="#E38C8C" stroke="#7A5C45" stroke-width="1.5"/><path d="M15 20h18M15 26h18M15 32h12" stroke="#B48A5E" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 48 48"><path d="M10 36c0-10 6-17 14-17s14 7 14 17z" fill="#F2C75C" stroke="#7A5C45" stroke-width="2"/><rect x="6" y="36" width="36" height="5" rx="2.5" fill="#B98858" stroke="#7A5C45" stroke-width="1.8"/><circle cx="24" cy="16" r="3.5" fill="#F2C75C" stroke="#7A5C45" stroke-width="1.8"/><path d="M17 28c1-3 3-5 5-5.5" stroke="#FFF8E6" stroke-width="2.5" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 48 48"><path d="M24 44V22" stroke="#56704C" stroke-width="3" stroke-linecap="round"/><path d="M24 26C24 16 16 10 6 10c0 10 8 16 18 16z" fill="#A9BF96" stroke="#56704C" stroke-width="2"/><path d="M24 22c0-8 6-14 16-14 0 8-6 14-16 14z" fill="#C7D8B4" stroke="#56704C" stroke-width="2"/><path d="M14 44h20" stroke="#B98858" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 5l5.6 11.6 12.7 1.7-9.3 8.9 2.3 12.6L24 33.7l-11.3 6.1 2.3-12.6-9.3-8.9 12.7-1.7z" fill="#F6D77A" stroke="#C9923A" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gate" viewBox="0 0 48 48"><path d="M6 42V14M42 42V14" stroke="#8E6A48" stroke-width="4" stroke-linecap="round"/><path d="M9 40V22q7-1 15-6 8 5 15 6v18" fill="none" stroke="#56704C" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 21v19M19 18.5v21.5M24 16v24M29 18.5v21.5M34 21v19M9 31h30" stroke="#56704C" stroke-width="2"/><path d="M18 40a6 6 0 0 1 12 0z" fill="#F2C75C"/></symbol>
+    <symbol id="i-question" viewBox="0 0 48 48"><path d="M24 6C13 6 5 13 5 22s8 16 19 16c1.5 0 3-.1 4.4-.4L37 43l-1.5-8.4C40.5 31.6 43 27 43 22 43 13 35 6 24 6z" fill="#C9B6DD" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 17.5c0-3 2.4-5 5.2-5 3 0 5.2 2 5.2 4.6 0 3.6-5 3.6-5 7.4" fill="none" stroke="#FFFBF2" stroke-width="3" stroke-linecap="round"/><circle cx="24.4" cy="30" r="2" fill="#FFFBF2"/></symbol>
+  </defs>
+</svg>
+
+<!-- A very fine paper texture laid over everything to keep the hand-painted feel -->
+<div class="paper-grain" aria-hidden="true"></div>
+
+<!-- Shown only if JavaScript is switched off -->
+<noscript>
+  <div class="noscript-card">
+    <h1>Sunrise Nursery &amp; KG School</h1>
+    <p>Learn · Play · Grow — an independent preschool in Hebbaliagasi, Dharwad, Karnataka, for children aged 2 to 6. Since 2013.</p>
+    <p>Monday to Friday, 10:30 AM – 1:00 PM · Academic year: June to March</p>
+    <p>Pre-Nursery &amp; Nursery enquiries: <a href="https://wa.me/919538270752">WhatsApp 9538270752</a><br>
+       LKG &amp; UKG enquiries: <a href="https://wa.me/919448823020">WhatsApp 9448823020</a></p>
+    <p>Please switch on JavaScript to walk through our illustrated little school.</p>
+  </div>
+</noscript>
+
+<main>
+
+<!-- =====================================================================
+     PART A · THE LITTLE SCHOOL (EXTERIOR)
+     ===================================================================== -->
+<section id="exterior" class="scene scene--exterior is-active" aria-labelledby="school-name">
+  <div class="exterior-world">
+
+    <!-- Sky, sun, clouds and birds (purely decorative) -->
+    <div class="sky" aria-hidden="true">
+      <div class="sun"><span class="sun__rays"></span><span class="sun__core"></span></div>
+      <div class="sunbeams"></div>
+      <div class="cloud cloud--1"></div>
+      <div class="cloud cloud--2"></div>
+      <div class="cloud cloud--3"></div>
+      <div class="cloud cloud--4"></div>
+      <svg class="bird bird--1" viewBox="0 0 40 20"><path class="bird__wings" d="M2 12 Q11 2 20 11 Q29 2 38 12" fill="none" stroke="#7A6A5C" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <svg class="bird bird--2" viewBox="0 0 40 20"><path class="bird__wings" d="M2 12 Q11 2 20 11 Q29 2 38 12" fill="none" stroke="#8A7A6C" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </div>
+
+    <!-- Picture-book "cover" title -->
+    <header class="cover">
+      <p class="cover__eyebrow">A little preschool in Hebbaliagasi, Dharwad · Since 2013</p>
+      <h1 id="school-name" class="cover__title">Sunrise Nursery &amp; KG School</h1>
+      <p class="cover__tagline">Learn <span aria-hidden="true">·</span> Play <span aria-hidden="true">·</span> Grow</p>
+    </header>
+
+    <!-- The illustrated school -->
+    <div class="school-stage">
+      <svg class="school-svg" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
+        <title>A watercolour painting of Sunrise Nursery &amp; KG School: a yellow two-storey school with a sloping roof, balcony, side staircase, signboard, garden, compound wall, notice board and front gate.</title>
+
+        <!-- Rolling hills in the distance -->
+        <g filter="url(#wc)">
+          <path fill="#CFDDB6" d="M-1600 500 C-1100 420 -600 470 -200 455 C60 445 160 400 330 410 C520 420 640 380 820 405 C980 428 1100 380 1300 410 C1700 470 2100 420 2600 460 L2600 1200 L-1600 1200Z"/>
+          <path fill="#BACFA0" d="M-1600 535 C-1000 500 -500 525 -100 512 C150 505 300 530 480 520 C700 508 850 530 1050 515 C1500 490 2000 525 2600 515 L2600 1200 L-1600 1200Z"/>
+          <g fill="#A3BE8C">
+            <circle cx="-180" cy="452" r="26"/><circle cx="-140" cy="460" r="18"/>
+            <circle cx="1130" cy="408" r="24"/><circle cx="1165" cy="418" r="17"/>
+            <circle cx="180" cy="432" r="14"/>
+          </g>
+        </g>
+
+        <!-- Lawn behind the wall -->
+        <rect x="-1600" y="545" width="4200" height="200" fill="#ADC68F" filter="url(#wc)"/>
+
+        <!-- Trees behind the school -->
+        <g filter="url(#wc)">
+          <path d="M44 565 L49 430 Q55 410 61 430 L66 565Z" fill="#9C7552"/>
+          <circle cx="56" cy="392" r="62" fill="#9DBA86"/>
+          <circle cx="12" cy="424" r="42" fill="#8FAE7A"/>
+          <circle cx="100" cy="420" r="46" fill="#A9C492"/>
+          <circle cx="60" cy="350" r="40" fill="#B5CC9D"/>
+          <g fill="#E3A9A9"><circle cx="30" cy="380" r="5"/><circle cx="84" cy="360" r="5"/><circle cx="96" cy="430" r="5"/><circle cx="40" cy="438" r="5"/></g>
+
+          <path d="M942 565 L947 420 Q953 400 959 420 L964 565Z" fill="#9C7552"/>
+          <circle cx="952" cy="370" r="58" fill="#A3BF8B"/>
+          <circle cx="996" cy="404" r="42" fill="#92B07C"/>
+          <circle cx="912" cy="398" r="38" fill="#AFC897"/>
+          <g fill="#F6D77A"><circle cx="930" cy="360" r="4.5"/><circle cx="975" cy="340" r="4.5"/><circle cx="990" cy="400" r="4.5"/></g>
+        </g>
+
+        <!-- Clip area for washes painted on the walls -->
+        <clipPath id="walls-clip">
+          <rect x="272" y="200" width="456" height="185"/>
+          <rect x="258" y="378" width="484" height="190"/>
+        </clipPath>
+
+        <!-- ===== The school building ===== -->
+        <g class="building" filter="url(#wc)">
+          <!-- Walls -->
+          <rect x="272" y="200" width="456" height="185" fill="#F8DA83"/>
+          <rect x="258" y="378" width="484" height="190" fill="#F6D477"/>
+          <g clip-path="url(#walls-clip)">
+            <rect x="250" y="190" width="70" height="380" fill="#E2B24A" opacity=".22"/>
+            <ellipse cx="640" cy="300" rx="130" ry="80" fill="#FFF1C2" opacity=".4"/>
+            <ellipse cx="420" cy="470" rx="150" ry="70" fill="#FBE29A" opacity=".5"/>
+            <ellipse cx="700" cy="520" rx="90" ry="60" fill="#EFC45E" opacity=".25"/>
+          </g>
+
+          <!-- Roof -->
+          <path d="M236 212 L340 118 L660 118 L764 212Z" fill="#DC9077"/>
+          <path d="M560 124 L650 124 L726 196 L640 196Z" fill="#F0B39C" opacity=".45"/>
+          <g stroke="#B9715C" stroke-width="3" fill="none" opacity=".55" stroke-dasharray="14 7" stroke-linecap="round">
+            <path d="M313 142 L687 142"/>
+            <path d="M286 167 L714 167"/>
+            <path d="M259 191 L741 191"/>
+          </g>
+          <path d="M336 118 L664 118" stroke="#A9604C" stroke-width="7" stroke-linecap="round"/>
+          <path d="M232 212 L768 212 L760 225 L240 225Z" fill="#B9715C"/>
+          <!-- Round attic window -->
+          <circle cx="500" cy="166" r="19" fill="#FFF8E6" stroke="#B9715C" stroke-width="2"/>
+          <circle cx="500" cy="166" r="13" fill="url(#glass)"/>
+          <path d="M500 153 V179 M487 166 H513" stroke="#FFF8E6" stroke-width="3"/>
+
+          <!-- Signboard (background) -->
+          <rect x="296" y="228" width="408" height="62" rx="12" fill="#FFF8E6" stroke="#C99556" stroke-width="5"/>
+
+          <!-- Upper floor: windows and balcony door -->
+          <g id="uf-window">
+            <rect x="300" y="298" width="12" height="70" rx="3" fill="#C9B6DD"/>
+            <rect x="392" y="298" width="12" height="70" rx="3" fill="#C9B6DD"/>
+            <rect x="312" y="298" width="80" height="70" rx="4" fill="#FFF8E6"/>
+            <rect x="318" y="304" width="68" height="58" rx="2" fill="url(#glass)"/>
+            <path d="M352 304 V362 M318 333 H386" stroke="#FFF8E6" stroke-width="4"/>
+            <path d="M324 312 l14 -6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <use href="#uf-window" x="296"/>
+          <rect x="464" y="294" width="72" height="82" rx="4" fill="#FFF8E6"/>
+          <rect x="470" y="300" width="60" height="76" rx="2" fill="#A8C8DC"/>
+          <path d="M500 300 V376" stroke="#FFF8E6" stroke-width="3"/>
+          <rect x="476" y="308" width="18" height="24" rx="2" fill="#D3E5EF"/>
+          <rect x="506" y="308" width="18" height="24" rx="2" fill="#D3E5EF"/>
+
+          <!-- Balcony -->
+          <rect x="286" y="336" width="428" height="7" rx="3" fill="#FFF8E6" stroke="#B48A5E" stroke-width="1.5"/>
+          <rect x="286" y="343" width="428" height="32" fill="url(#balusters)"/>
+          <rect x="250" y="374" width="500" height="13" rx="3" fill="#F3E6CC"/>
+          <rect x="252" y="386" width="496" height="5" fill="#C9A77A" opacity=".45"/>
+          <!-- Hanging planters -->
+          <g>
+            <rect x="318" y="326" width="26" height="16" rx="4" fill="#D98B6F"/>
+            <circle cx="324" cy="323" r="7" fill="#E3A9A9"/><circle cx="336" cy="321" r="7" fill="#C9B6DD"/><circle cx="330" cy="316" r="6" fill="#F4C29F"/>
+            <path d="M320 342 q-4 10 0 18 M342 342 q4 8 0 16" stroke="#7E9C70" stroke-width="3" fill="none"/>
+            <rect x="412" y="326" width="26" height="16" rx="4" fill="#D98B6F"/>
+            <circle cx="418" cy="323" r="7" fill="#F6D77A"/><circle cx="430" cy="321" r="7" fill="#E3A9A9"/><circle cx="424" cy="316" r="6" fill="#FFF8E6"/>
+            <rect x="562" y="326" width="26" height="16" rx="4" fill="#D98B6F"/>
+            <circle cx="568" cy="323" r="7" fill="#C9B6DD"/><circle cx="580" cy="321" r="7" fill="#F4C29F"/><circle cx="574" cy="316" r="6" fill="#E3A9A9"/>
+            <rect x="656" y="326" width="26" height="16" rx="4" fill="#D98B6F"/>
+            <circle cx="662" cy="323" r="7" fill="#E3A9A9"/><circle cx="674" cy="321" r="7" fill="#F6D77A"/><circle cx="668" cy="316" r="6" fill="#B9D4E6"/>
+            <path d="M680 342 q4 10 0 18" stroke="#7E9C70" stroke-width="3" fill="none"/>
+          </g>
+
+          <!-- Ground floor windows -->
+          <g id="gf-window">
+            <rect x="282" y="440" width="14" height="70" rx="3" fill="#F4C29F"/>
+            <rect x="392" y="440" width="14" height="70" rx="3" fill="#F4C29F"/>
+            <path d="M296 510 V452 A48 28 0 0 1 392 452 V510Z" fill="#FFF8E6"/>
+            <path d="M304 502 V455 A40 22 0 0 1 384 455 V502Z" fill="url(#glass)"/>
+            <path d="M344 433 V502 M304 470 H384" stroke="#FFF8E6" stroke-width="4"/>
+            <path d="M312 462 l16 -8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="M286 424 H402 L410 436 H278Z" fill="#A9BF96"/>
+            <rect x="290" y="508" width="108" height="14" rx="4" fill="#C99D6B"/>
+            <circle cx="302" cy="506" r="6" fill="#E3A9A9"/><circle cx="318" cy="503" r="6" fill="#C9B6DD"/>
+            <circle cx="334" cy="506" r="6" fill="#FFF8E6"/><circle cx="352" cy="503" r="6" fill="#E3A9A9"/>
+            <circle cx="368" cy="506" r="6" fill="#F6D77A"/><circle cx="384" cy="503" r="6" fill="#C9B6DD"/>
+            <path d="M296 508 q-4 -8 4 -12 M392 508 q4 -8 -4 -12" stroke="#7E9C70" stroke-width="3" fill="none"/>
+          </g>
+          <use href="#gf-window" x="312"/>
+
+          <!-- Door frame and awning post area -->
+          <path d="M452 568 V476 A48 48 0 0 1 548 476 V568Z" fill="#FFF8E6"/>
+
+          <!-- Flag pole -->
+          <path d="M610 120 V48" stroke="#8E6A48" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="610" cy="46" r="4" fill="#E2B24A"/>
+        </g>
+
+        <!-- Waving flag (animated, kept outside the big filter for smooth motion) -->
+        <path class="flag" fill="#E3A9A9" stroke="#C98585" stroke-width="1.5" d="M612 52 C627 44 644 60 664 52 L664 78 C644 86 627 70 612 78Z">
+          <animate class="smil" attributeName="d" dur="2.6s" repeatCount="indefinite"
+            values="M612 52 C627 44 644 60 664 52 L664 78 C644 86 627 70 612 78Z;
+                    M612 52 C629 60 646 44 664 56 L664 82 C646 70 629 86 612 78Z;
+                    M612 52 C627 44 644 60 664 52 L664 78 C644 86 627 70 612 78Z"/>
+        </path>
+        <circle cx="630" cy="65" r="5" fill="#F6D77A" opacity=".9"/>
+
+        <!-- Sign lettering (unfiltered so it stays crisp) -->
+        <text class="svg-display" x="500" y="262" text-anchor="middle" font-size="27" textLength="322" lengthAdjust="spacingAndGlyphs" fill="#9A5F25">Sunrise Nursery &amp; KG School</text>
+        <text class="svg-hand" x="500" y="283" text-anchor="middle" font-size="18" fill="#56704C">Learn · Play · Grow</text>
+        <g stroke="#E2A23B" stroke-width="2" stroke-linecap="round">
+          <circle cx="317" cy="259" r="7" fill="#F6D77A" stroke="none"/>
+          <path d="M317 246v4M317 268v4M304 259h4M326 259h4M308 250l3 3M326 250l-3 3"/>
+        </g>
+        <g>
+          <circle cx="683" cy="253" r="4.5" fill="#E3A9A9"/><circle cx="690" cy="259" r="4.5" fill="#E3A9A9"/>
+          <circle cx="676" cy="259" r="4.5" fill="#E3A9A9"/><circle cx="683" cy="265" r="4.5" fill="#E3A9A9"/>
+          <circle cx="683" cy="259" r="3" fill="#F2C75C"/>
+        </g>
+
+        <!-- Childlike paintings on the walls -->
+        <g class="wall-doodles" filter="url(#wc-soft)" opacity=".85">
+          <!-- rainbow -->
+          <g fill="none" stroke-width="4" stroke-linecap="round">
+            <path d="M413 332 A22 22 0 0 1 457 332" stroke="#E39C9C"/>
+            <path d="M418 332 A17 17 0 0 1 452 332" stroke="#F4C29F"/>
+            <path d="M423 332 A12 12 0 0 1 447 332" stroke="#9FBF8C"/>
+            <path d="M428 332 A7 7 0 0 1 442 332" stroke="#9CC0DA"/>
+          </g>
+          <!-- birds -->
+          <path d="M548 312 q5 -6 10 0 q5 -6 10 0 M566 326 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#8E7A68" stroke-width="2" stroke-linecap="round"/>
+          <!-- smiling sun -->
+          <circle cx="430" cy="468" r="10" fill="#F6C454"/>
+          <path d="M430 451v-5M430 485v5M413 468h-5M447 468h5M418 456l-3-3M442 456l3-3M418 480l-3 3M442 480l3 3" stroke="#E2A23B" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M425 471 q5 4 10 0" stroke="#A86A2A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- stars -->
+          <g fill="#FFF1C2" stroke="#E2A23B" stroke-width="1.2">
+            <path d="M270 440 l2.4 5 5.4 .7 -4 3.8 1 5.4 -4.8 -2.6 -4.8 2.6 1 -5.4 -4 -3.8 5.4 -.7z"/>
+            <path d="M286 306 l2 4.2 4.6 .6 -3.4 3.2 .8 4.6 -4 -2.2 -4 2.2 .8 -4.6 -3.4 -3.2 4.6 -.6z"/>
+            <path d="M714 304 l2 4.2 4.6 .6 -3.4 3.2 .8 4.6 -4 -2.2 -4 2.2 .8 -4.6 -3.4 -3.2 4.6 -.6z"/>
+            <path d="M582 448 l2 4.2 4.6 .6 -3.4 3.2 .8 4.6 -4 -2.2 -4 2.2 .8 -4.6 -3.4 -3.2 4.6 -.6z"/>
+            <path d="M728 440 l2 4.2 4.6 .6 -3.4 3.2 .8 4.6 -4 -2.2 -4 2.2 .8 -4.6 -3.4 -3.2 4.6 -.6z"/>
+          </g>
+          <!-- painted flowers -->
+          <g>
+            <path d="M580 510 v-14" stroke="#7E9C70" stroke-width="2.4"/>
+            <circle cx="580" cy="491" r="4" fill="#C9B6DD"/><circle cx="586" cy="495" r="4" fill="#C9B6DD"/><circle cx="574" cy="495" r="4" fill="#C9B6DD"/><circle cx="580" cy="495" r="2.6" fill="#F2C75C"/>
+            <path d="M728 500 v-16" stroke="#7E9C70" stroke-width="2.4"/>
+            <circle cx="728" cy="478" r="4" fill="#E3A9A9"/><circle cx="734" cy="482" r="4" fill="#E3A9A9"/><circle cx="722" cy="482" r="4" fill="#E3A9A9"/><circle cx="728" cy="482" r="2.6" fill="#F2C75C"/>
+          </g>
+          <!-- handprints -->
+          <use href="#handprint" x="424" y="524" fill="#E39C9C" opacity=".7" transform="rotate(-8 424 524)"/>
+          <use href="#handprint" x="576" y="526" fill="#86AFCB" opacity=".7" transform="rotate(10 576 526)"/>
+          <use href="#handprint" x="270" y="520" fill="#9FBF8C" opacity=".7"/>
+        </g>
+
+        <!-- ===== Entrance door (opens when you enter) ===== -->
+        <g class="door" id="school-door" filter="url(#wc-soft)">
+          <path class="door__glow" d="M460 568 V476 A40 40 0 0 1 540 476 V568Z" fill="url(#door-glow)"/>
+          <g class="door__leaf door__leaf--left">
+            <path d="M460 568 V476 A40 40 0 0 1 500 436 V568Z" fill="#9FC2DA" stroke="#7FA3BE" stroke-width="2"/>
+            <rect x="468" y="486" width="24" height="30" rx="3" fill="#B9D4E6" stroke="#7FA3BE" stroke-width="1.5"/>
+            <rect x="468" y="526" width="24" height="34" rx="3" fill="#B9D4E6" stroke="#7FA3BE" stroke-width="1.5"/>
+            <circle cx="493" cy="522" r="3" fill="#E2B24A"/>
+          </g>
+          <g class="door__leaf door__leaf--right">
+            <path d="M500 436 A40 40 0 0 1 540 476 V568 H500Z" fill="#9FC2DA" stroke="#7FA3BE" stroke-width="2"/>
+            <rect x="508" y="486" width="24" height="30" rx="3" fill="#B9D4E6" stroke="#7FA3BE" stroke-width="1.5"/>
+            <rect x="508" y="526" width="24" height="34" rx="3" fill="#B9D4E6" stroke="#7FA3BE" stroke-width="1.5"/>
+            <circle cx="507" cy="522" r="3" fill="#E2B24A"/>
+          </g>
+          <!-- little sun fanlight above the door -->
+          <path d="M478 458 A22 22 0 0 1 522 458Z" fill="#F6D77A" opacity=".9" class="door__fan"/>
+        </g>
+        <!-- Awning above the door and a little lamp -->
+        <g filter="url(#wc-soft)">
+          <g fill="#E3A9A9">
+            <circle cx="434" cy="430" r="6"/><circle cx="446" cy="430" r="6"/><circle cx="458" cy="430" r="6"/><circle cx="470" cy="430" r="6"/>
+            <circle cx="482" cy="430" r="6"/><circle cx="494" cy="430" r="6"/><circle cx="506" cy="430" r="6"/><circle cx="518" cy="430" r="6"/>
+            <circle cx="530" cy="430" r="6"/><circle cx="542" cy="430" r="6"/><circle cx="554" cy="430" r="6"/><circle cx="566" cy="430" r="6"/>
+          </g>
+          <path d="M444 412 H556 L572 430 H428Z" fill="#A9BF96" stroke="#7E9C70" stroke-width="1.5"/>
+          <path d="M556 452 h14 v4 h-14z" fill="#8E6A48"/>
+          <path d="M558 456 h10 l2 16 h-14z" fill="#FFF1C2" stroke="#8E6A48" stroke-width="1.5"/>
+        </g>
+
+        <!-- ===== Side staircase to the upper floor ===== -->
+        <g filter="url(#wc)">
+          <path d="M742 388 L812 388 L920 568 L742 568Z" fill="#EFC968"/>
+          <path d="M760 500 q8 -12 16 0" fill="none" stroke="#C98585" stroke-width="2.5"/>
+          <rect x="738" y="374" width="80" height="14" rx="2" fill="#F3E6CC"/>
+          <path d="M812 388 h12 v20 h12 v20 h12 v20 h12 v20 h12 v20 h12 v20 h12 v20 h12 v20 h12 v20 L812 388Z" fill="#F7EEDC" stroke="#C9A77A" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M806 392 L916 574" stroke="#C9A77A" stroke-width="7" stroke-linecap="round"/>
+          <!-- railing -->
+          <g stroke="#6E8B62" stroke-linecap="round" fill="none">
+            <path d="M742 340 H816 L926 520" stroke-width="4"/>
+            <path d="M752 340 V374 M784 340 V374 M816 340 V386 M840 380 V426 M864 420 V466 M888 460 V506 M912 498 V546" stroke-width="3"/>
+          </g>
+        </g>
+
+        <!-- Garden bushes peeking over the wall -->
+        <g filter="url(#wc)">
+          <ellipse cx="300" cy="530" rx="44" ry="26" fill="#93B27E"/>
+          <ellipse cx="356" cy="524" rx="38" ry="28" fill="#A5C18F"/>
+          <ellipse cx="404" cy="532" rx="28" ry="20" fill="#8DAB78"/>
+          <ellipse cx="610" cy="532" rx="30" ry="20" fill="#8DAB78"/>
+          <ellipse cx="660" cy="522" rx="40" ry="28" fill="#A5C18F"/>
+          <ellipse cx="716" cy="530" rx="42" ry="24" fill="#93B27E"/>
+          <ellipse cx="200" cy="534" rx="48" ry="22" fill="#9AB885"/>
+          <ellipse cx="830" cy="534" rx="54" ry="22" fill="#9AB885"/>
+          <g fill="#E3A9A9"><circle cx="336" cy="512" r="4.5"/><circle cx="364" cy="506" r="4.5"/><circle cx="650" cy="508" r="4.5"/><circle cx="690" cy="514" r="4.5"/><circle cx="310" cy="520" r="4.5"/></g>
+          <g fill="#FFF8E6"><circle cx="380" cy="518" r="4"/><circle cx="676" cy="504" r="4"/><circle cx="724" cy="520" r="4"/></g>
+          <g fill="#C9B6DD"><circle cx="292" cy="512" r="4"/><circle cx="706" cy="512" r="4"/></g>
+        </g>
+
+        <!-- Path from the gate to the door -->
+        <g filter="url(#wc)">
+          <path d="M470 568 L530 568 L568 656 L432 656Z" fill="#EADCC2"/>
+          <g fill="#DCC9A8"><ellipse cx="500" cy="590" rx="14" ry="5"/><ellipse cx="482" cy="612" rx="16" ry="6"/><ellipse cx="518" cy="634" rx="18" ry="6"/></g>
+        </g>
+
+        <!-- Front lawn and front path -->
+        <g filter="url(#wc)">
+          <rect x="-1600" y="644" width="4200" height="460" fill="#BCD2A0"/>
+          <ellipse cx="160" cy="720" rx="200" ry="30" fill="#AFC793" opacity=".7"/>
+          <ellipse cx="860" cy="730" rx="220" ry="34" fill="#AFC793" opacity=".7"/>
+          <path d="M432 650 L568 650 L700 1104 L300 1104Z" fill="#EDE0C6"/>
+          <g fill="#DFCDAA"><ellipse cx="480" cy="676" rx="20" ry="7"/><ellipse cx="524" cy="700" rx="22" ry="7"/><ellipse cx="476" cy="728" rx="24" ry="8"/><ellipse cx="530" cy="760" rx="26" ry="8"/><ellipse cx="470" cy="800" rx="28" ry="9"/></g>
+          <g stroke="#93B27E" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M80 740 l4 -10 M88 742 l2 -12 M96 741 l-2 -10"/>
+            <path d="M300 720 l4 -10 M308 722 l2 -12"/>
+            <path d="M700 724 l4 -10 M708 726 l2 -12 M716 725 l-2 -10"/>
+            <path d="M900 750 l4 -10 M908 752 l2 -12"/>
+            <path d="M-80 720 l4 -10 M-72 722 l2 -12"/>
+            <path d="M1060 716 l4 -10 M1068 718 l2 -12"/>
+          </g>
+        </g>
+
+        <!-- ===== Compound wall and pillars ===== -->
+        <g filter="url(#wc)">
+          <path d="M-1600 540 H428 V652 H-1600Z" fill="#F7ECD3"/>
+          <path d="M572 540 H2600 V652 H572Z" fill="#F7ECD3"/>
+          <rect x="-1600" y="566" width="2028" height="44" fill="url(#wall-flowers)"/>
+          <rect x="572" y="566" width="2028" height="44" fill="url(#wall-flowers)"/>
+          <rect x="-1600" y="626" width="2028" height="26" fill="#B9CFA4" opacity=".75"/>
+          <rect x="572" y="626" width="2028" height="26" fill="#B9CFA4" opacity=".75"/>
+          <rect x="-1600" y="530" width="2028" height="13" rx="4" fill="#E5B653"/>
+          <rect x="572" y="530" width="2028" height="13" rx="4" fill="#E5B653"/>
+          <!-- pillars -->
+          <rect x="392" y="508" width="38" height="148" rx="3" fill="#F3E2BE"/>
+          <rect x="386" y="498" width="50" height="13" rx="3" fill="#E5B653"/>
+          <circle cx="411" cy="485" r="13" fill="#FFF4D2" stroke="#E5B653" stroke-width="2"/>
+          <circle cx="411" cy="566" r="8" fill="#F6D77A"/>
+          <rect x="570" y="508" width="38" height="148" rx="3" fill="#F3E2BE"/>
+          <rect x="564" y="498" width="50" height="13" rx="3" fill="#E5B653"/>
+          <circle cx="589" cy="485" r="13" fill="#FFF4D2" stroke="#E5B653" stroke-width="2"/>
+          <circle cx="589" cy="566" r="8" fill="#F6D77A"/>
+        </g>
+
+        <!-- ===== Exterior notice board (clickable) ===== -->
+        <g class="ext-notice" data-panel="notices" role="button" tabindex="0" aria-label="Open the notice board: announcements, activity days and celebrations">
+          <rect x="96" y="440" width="228" height="226" fill="transparent"/>
+          <g class="ext-notice__art">
+            <g filter="url(#wc-soft)">
+              <rect x="128" y="470" width="12" height="192" rx="3" fill="#8E6A48"/>
+              <rect x="280" y="470" width="12" height="192" rx="3" fill="#8E6A48"/>
+              <path d="M98 480 L322 480 L302 456 L118 456Z" fill="#A9774E"/>
+              <rect x="110" y="480" width="200" height="124" rx="6" fill="#B98858"/>
+              <rect x="120" y="490" width="180" height="104" rx="3" fill="#DDBE8F"/>
+              <!-- pinned notes -->
+              <rect x="130" y="498" width="56" height="44" rx="2" fill="#FFF8E6" transform="rotate(-5 158 520)"/>
+              <rect x="196" y="496" width="50" height="40" rx="2" fill="#F6D77A" transform="rotate(4 221 516)"/>
+              <rect x="254" y="500" width="38" height="46" rx="2" fill="#B9D4E6" transform="rotate(-3 273 523)"/>
+              <rect x="136" y="550" width="62" height="36" rx="2" fill="#E3A9A9" transform="rotate(3 167 568)"/>
+              <rect x="210" y="546" width="78" height="40" rx="2" fill="#C7D8B4" transform="rotate(-2 249 566)"/>
+            </g>
+            <text class="svg-hand" x="210" y="474" text-anchor="middle" font-size="20" fill="#FFF8E6">Notices</text>
+            <g class="svg-hand" font-size="12" fill="#6B5240" text-anchor="middle">
+              <text x="158" y="518" transform="rotate(-5 158 520)">Colour</text>
+              <text x="158" y="532" transform="rotate(-5 158 520)">Days!</text>
+              <text x="221" y="520" transform="rotate(4 221 516)">Milk Day</text>
+              <text x="167" y="572" transform="rotate(3 167 568)">Festivals</text>
+              <text x="249" y="570" transform="rotate(-2 249 566)">Annual Day</text>
+            </g>
+            <path d="M262 514 h22 M262 522 h18 M262 530 h22" stroke="#7FA3BE" stroke-width="2" stroke-linecap="round"/>
+            <g stroke="#7A5C45" stroke-width="1">
+              <circle cx="158" cy="500" r="3.6" fill="#E38C8C"/>
+              <circle cx="221" cy="497" r="3.6" fill="#86AFCB"/>
+              <circle cx="273" cy="502" r="3.6" fill="#8AA67C"/>
+              <circle cx="167" cy="551" r="3.6" fill="#F2C75C"/>
+              <circle cx="249" cy="548" r="3.6" fill="#C9B6DD"/>
+            </g>
+          </g>
+          <rect class="focus-ring" x="100" y="446" width="220" height="218" rx="14"/>
+        </g>
+
+        <!-- ===== The front gate (clickable) ===== -->
+        <g class="gate" id="school-gate" data-action="enter" role="button" tabindex="0" aria-label="Open the gate and step inside the school">
+          <rect x="428" y="520" width="144" height="134" fill="transparent"/>
+          <g class="gate__panel gate__panel--left">
+            <path d="M432 650 V551 Q470 547 499 532 V650Z" fill="#7F9E72" fill-opacity=".12" stroke="#5F7D55" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M444 549 V650 M456 548 V650 M468 545 V650 M480 541 V650 M492 536 V650" stroke="#5F7D55" stroke-width="3"/>
+            <path d="M432 604 H499 M432 636 H499" stroke="#5F7D55" stroke-width="4"/>
+            <path d="M474 604 A26 26 0 0 1 499 578 V604Z" fill="#F2C75C" stroke="#C9923A" stroke-width="1.5"/>
+            <path d="M466 588 l-8 -6 M476 576 l-4 -9 M489 570 l-1 -10" stroke="#E2A23B" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g class="gate__panel gate__panel--right">
+            <path d="M568 650 V551 Q530 547 501 532 V650Z" fill="#7F9E72" fill-opacity=".12" stroke="#5F7D55" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M556 549 V650 M544 548 V650 M532 545 V650 M520 541 V650 M508 536 V650" stroke="#5F7D55" stroke-width="3"/>
+            <path d="M568 604 H501 M568 636 H501" stroke="#5F7D55" stroke-width="4"/>
+            <path d="M526 604 A26 26 0 0 0 501 578 V604Z" fill="#F2C75C" stroke="#C9923A" stroke-width="1.5"/>
+            <path d="M534 588 l8 -6 M524 576 l4 -9 M511 570 l1 -10" stroke="#E2A23B" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <rect class="focus-ring" x="424" y="522" width="152" height="136" rx="16"/>
+        </g>
+
+        <!-- ===== Flower beds in front of the wall (gently swaying) ===== -->
+        <g class="flowerbed">
+          <g transform="translate(-140 668)"><use class="sway" href="#fl-five" fill="#E3A9A9" style="--d:-1s"/></g>
+          <g transform="translate(-100 672)"><use class="sway" href="#fl-lavender" fill="#B9A3D4" style="--d:-2.4s"/></g>
+          <g transform="translate(-60 666)"><use class="sway" href="#fl-tulip" fill="#F4B48F" style="--d:-.4s"/></g>
+          <g transform="translate(-20 670)"><use class="sway" href="#fl-daisy" style="--d:-3s"/></g>
+          <g transform="translate(20 668)"><use class="sway" href="#fl-five" fill="#C9B6DD" style="--d:-1.7s"/></g>
+          <g transform="translate(60 672)"><use class="sway" href="#fl-tulip" fill="#E3A9A9" style="--d:-2s"/></g>
+          <g transform="translate(150 674)"><use class="sway" href="#fl-daisy" style="--d:-.9s"/></g>
+          <g transform="translate(330 670)"><use class="sway" href="#fl-five" fill="#F4C29F" style="--d:-2.8s"/></g>
+          <g transform="translate(362 674)"><use class="sway" href="#fl-lavender" fill="#B9A3D4" style="--d:-1.2s"/></g>
+          <g transform="translate(638 674)"><use class="sway" href="#fl-lavender" fill="#B9A3D4" style="--d:-.6s"/></g>
+          <g transform="translate(670 670)"><use class="sway" href="#fl-five" fill="#E3A9A9" style="--d:-2.2s"/></g>
+          <g transform="translate(706 672)"><use class="sway" href="#fl-tulip" fill="#F6C454" style="--d:-1.5s"/></g>
+          <g transform="translate(742 668)"><use class="sway" href="#fl-daisy" style="--d:-3.2s"/></g>
+          <g transform="translate(780 672)"><use class="sway" href="#fl-five" fill="#B9D4E6" style="--d:-.2s"/></g>
+          <g transform="translate(818 668)"><use class="sway" href="#fl-tulip" fill="#E3A9A9" style="--d:-2.6s"/></g>
+          <g transform="translate(856 672)"><use class="sway" href="#fl-lavender" fill="#B9A3D4" style="--d:-1.9s"/></g>
+          <g transform="translate(894 668)"><use class="sway" href="#fl-five" fill="#F4C29F" style="--d:-.8s"/></g>
+          <g transform="translate(934 672)"><use class="sway" href="#fl-daisy" style="--d:-2.1s"/></g>
+          <g transform="translate(974 668)"><use class="sway" href="#fl-tulip" fill="#C9B6DD" style="--d:-1.3s"/></g>
+          <g transform="translate(1016 672)"><use class="sway" href="#fl-five" fill="#E3A9A9" style="--d:-3.4s"/></g>
+          <g transform="translate(1060 668)"><use class="sway" href="#fl-lavender" fill="#B9A3D4" style="--d:-.5s"/></g>
+          <g transform="translate(1104 672)"><use class="sway" href="#fl-daisy" style="--d:-2.7s"/></g>
+        </g>
+        <!-- Round shrubs by the gate -->
+        <g filter="url(#wc)">
+          <ellipse cx="404" cy="664" rx="30" ry="20" fill="#93B27E"/>
+          <ellipse cx="596" cy="664" rx="30" ry="20" fill="#93B27E"/>
+          <g fill="#F6D77A"><circle cx="396" cy="656" r="4"/><circle cx="414" cy="662" r="4"/><circle cx="588" cy="660" r="4"/><circle cx="606" cy="656" r="4"/></g>
+        </g>
+      </svg>
+
+      <!-- Friendly labels (real buttons, so they work with touch, mouse and keyboard) -->
+      <button class="stage-tag stage-tag--gate" type="button" data-action="enter">
+        <svg class="icon" aria-hidden="true"><use href="#i-gate"/></svg>
+        <span>Open the gate &amp; step inside</span>
+      </button>
+      <button class="stage-tag stage-tag--notice" type="button" data-panel="notices">
+        <svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>
+        <span>Notice board</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Warm light that fills the screen as you step through the door -->
+  <div class="veil" aria-hidden="true"></div>
+</section>
+
+
+<!-- =====================================================================
+     PART B · THE LITTLE RECEPTION (INTERIOR)
+     ===================================================================== -->
+<section id="reception" class="scene scene--reception" aria-labelledby="reception-title" inert>
+
+  <header class="topbar">
+    <button class="topbar__back" type="button" data-action="leave">
+      <svg class="icon" aria-hidden="true"><use href="#i-gate"/></svg>
+      <span>Back outside</span>
+    </button>
+    <p class="topbar__brand">Sunrise Nursery &amp; KG School <span>Learn · Play · Grow</span></p>
+    <nav class="quicknav" aria-label="Parent information">
+      <button class="quicknav__toggle" type="button" aria-expanded="false" aria-controls="quicknav-list">
+        <span class="quicknav__toggle-lines" aria-hidden="true"></span>
+        <span>Information</span>
+      </button>
+      <ul id="quicknav-list" class="quicknav__list">
+        <li><button type="button" data-panel="programmes">Programmes</button></li>
+        <li><button type="button" data-panel="facilities">Facilities</button></li>
+        <li><button type="button" data-panel="team">Our Team</button></li>
+        <li><button type="button" data-panel="admissions">Admissions</button></li>
+        <li><button type="button" data-panel="faq">Parent FAQ</button></li>
+        <li><button type="button" data-panel="contact" class="is-highlight">Contact</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="reception-intro">
+    <h2 id="reception-title" tabindex="-1">Welcome inside!</h2>
+    <p>Click anything that gently wiggles to explore — the desk, the bell, the bookshelf, the notice board or the children's artwork.</p>
+  </div>
+
+  <div class="room-stage">
+    <svg class="room-svg" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+      <title>A watercolour painting of the Sunrise reception: a wooden welcome desk with a bell, a bookshelf, a notice board, children's artwork, a sunny window, plants, a wall clock and a little rug.</title>
+
+      <!-- Back wall -->
+      <g filter="url(#wc)">
+        <rect x="-1500" y="-300" width="4200" height="870" fill="#F7E1C6"/>
+        <ellipse cx="330" cy="220" rx="280" ry="170" fill="#FBEBD6" opacity=".7"/>
+        <ellipse cx="900" cy="160" rx="260" ry="140" fill="#F3CFB0" opacity=".35"/>
+        <ellipse cx="660" cy="400" rx="320" ry="90" fill="#F9E6CC" opacity=".6"/>
+      </g>
+      <rect x="-1500" y="70" width="4200" height="386" fill="url(#wallpaper)" opacity=".35"/>
+
+      <!-- Bunting (the little flags are added by script.js) -->
+      <path d="M-200 10 L0 26 Q300 86 600 26 Q900 86 1200 26 L1400 10" fill="none" stroke="#B48A5E" stroke-width="2"/>
+      <g id="bunting" filter="url(#wc-soft)"></g>
+
+      <!-- Dado panelling and floor -->
+      <g filter="url(#wc)">
+        <rect x="-1500" y="462" width="4200" height="110" fill="#BCD0AA"/>
+        <g fill="none" stroke="#A3BC90" stroke-width="3">
+          <rect x="-90" y="478" width="80" height="78" rx="4"/><rect x="10" y="478" width="80" height="78" rx="4"/>
+          <rect x="110" y="478" width="80" height="78" rx="4"/><rect x="210" y="478" width="80" height="78" rx="4"/>
+          <rect x="310" y="478" width="80" height="78" rx="4"/><rect x="410" y="478" width="80" height="78" rx="4"/>
+          <rect x="810" y="478" width="80" height="78" rx="4"/><rect x="910" y="478" width="80" height="78" rx="4"/>
+          <rect x="1010" y="478" width="80" height="78" rx="4"/><rect x="1110" y="478" width="80" height="78" rx="4"/>
+          <rect x="1210" y="478" width="80" height="78" rx="4"/>
+        </g>
+        <rect x="-1500" y="455" width="4200" height="10" fill="#FBF3E2"/>
+        <rect x="-1500" y="570" width="4200" height="500" fill="#DDB98F"/>
+        <g stroke="#C49A6C" stroke-width="2" opacity=".65">
+          <path d="M-1500 606 H2700 M-1500 646 H2700 M-1500 690 H2700 M-1500 740 H2700 M-1500 796 H2700"/>
+          <path d="M120 570 v36 M420 606 v40 M760 570 v36 M1020 606 v40 M240 646 v44 M640 646 v44 M980 690 v50 M90 690 v50 M520 740 v56 M1150 570 v36"/>
+        </g>
+        <rect x="-1500" y="565" width="4200" height="10" fill="#FBF3E2"/>
+      </g>
+
+      <!-- Light falling through the window -->
+      <polygon class="room-sunbeam" points="290,120 450,120 790,760 560,760" fill="url(#beam)"/>
+      <polygon class="room-sunbeam room-sunbeam--floor" points="520,606 700,606 820,700 610,700" fill="#FFF4CC"/>
+
+      <!-- Window -->
+      <clipPath id="room-glass"><path d="M276 340 V184 A89 86 0 0 1 454 184 V340Z"/></clipPath>
+      <g filter="url(#wc)">
+        <path d="M262 352 V180 A103 100 0 0 1 468 180 V352Z" fill="#FFF8E8"/>
+        <path d="M276 340 V184 A89 86 0 0 1 454 184 V340Z" fill="url(#room-sky)"/>
+        <g clip-path="url(#room-glass)">
+          <circle cx="420" cy="150" r="22" fill="#F9DE8C"/>
+          <ellipse cx="300" cy="350" rx="140" ry="60" fill="#B7CD9E"/>
+          <ellipse cx="440" cy="356" rx="120" ry="50" fill="#A9C492"/>
+          <path d="M318 330 V262" stroke="#9C7552" stroke-width="6"/>
+          <circle cx="318" cy="250" r="30" fill="#9DBA86"/><circle cx="296" cy="268" r="20" fill="#8FAE7A"/>
+          <ellipse cx="340" cy="150" rx="34" ry="12" fill="#FFFFFF" opacity=".8"/>
+        </g>
+        <path d="M365 98 V340 M276 240 H454" stroke="#FFF8E8" stroke-width="7"/>
+        <rect x="250" y="344" width="230" height="16" rx="4" fill="#F3E2BE"/>
+        <path d="M238 84 H492" stroke="#8E6A48" stroke-width="6" stroke-linecap="round"/>
+        <path d="M244 84 H302 Q290 200 314 252 Q282 300 292 364 H244Z" fill="#E7AFAA"/>
+        <path d="M486 84 H428 Q440 200 416 252 Q448 300 438 364 H486Z" fill="#E7AFAA"/>
+        <path d="M258 90 Q262 220 272 360 M470 90 Q466 220 458 360" stroke="#D49590" stroke-width="3" fill="none"/>
+        <ellipse cx="306" cy="252" rx="10" ry="6" fill="#F6D77A"/><ellipse cx="424" cy="252" rx="10" ry="6" fill="#F6D77A"/>
+        <!-- little plant on the sill -->
+        <path d="M352 344 h28 l-4 -20 h-20z" fill="#D98B6F"/>
+        <ellipse cx="360" cy="318" rx="8" ry="14" fill="#8FAE7A" transform="rotate(-25 360 318)"/>
+        <ellipse cx="372" cy="316" rx="8" ry="15" fill="#A5C18F" transform="rotate(20 372 316)"/>
+      </g>
+
+      <!-- Wall clock (hands set by script.js) -->
+      <g class="clock" aria-hidden="true">
+        <g filter="url(#wc-soft)">
+          <circle cx="650" cy="100" r="44" fill="#FFF8E8" stroke="#E2B24A" stroke-width="8"/>
+          <g fill="#B48A5E"><circle cx="650" cy="68" r="3.4"/><circle cx="682" cy="100" r="3.4"/><circle cx="650" cy="132" r="3.4"/><circle cx="618" cy="100" r="3.4"/></g>
+          <g fill="#E3A9A9"><circle cx="666" cy="72.3" r="2"/><circle cx="677.7" cy="84" r="2"/><circle cx="677.7" cy="116" r="2"/><circle cx="666" cy="127.7" r="2"/><circle cx="634" cy="127.7" r="2"/><circle cx="622.3" cy="116" r="2"/><circle cx="622.3" cy="84" r="2"/><circle cx="634" cy="72.3" r="2"/></g>
+        </g>
+        <path id="clock-hour" d="M650 100 V78" stroke="#6B5240" stroke-width="5" stroke-linecap="round"/>
+        <path id="clock-minute" d="M650 100 V66" stroke="#9A5F25" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="650" cy="100" r="4.5" fill="#E2B24A"/>
+      </g>
+
+      <!-- Kid-sized chair and floor plant (decorative) -->
+      <g filter="url(#wc)">
+        <rect x="262" y="560" width="52" height="40" rx="10" fill="#B9D4E6"/>
+        <rect x="254" y="600" width="68" height="14" rx="5" fill="#86AFCB"/>
+        <path d="M262 614 V656 M314 614 V656" stroke="#7FA3BE" stroke-width="7" stroke-linecap="round"/>
+        <path d="M372 640 h62 l-8 -52 h-46z" fill="#D98B6F"/>
+        <path d="M376 598 h54" stroke="#C47A60" stroke-width="5"/>
+        <ellipse cx="380" cy="540" rx="16" ry="46" fill="#8FAE7A" transform="rotate(-28 380 540)"/>
+        <ellipse cx="420" cy="534" rx="16" ry="50" fill="#A5C18F" transform="rotate(24 420 534)"/>
+        <ellipse cx="402" cy="520" rx="14" ry="54" fill="#9DBA86"/>
+      </g>
+
+      <!-- Rug -->
+      <g filter="url(#wc)">
+        <ellipse cx="650" cy="712" rx="330" ry="46" fill="#D9C6E6"/>
+        <ellipse cx="650" cy="712" rx="272" ry="36" fill="#F4D2B5"/>
+        <ellipse cx="650" cy="712" rx="206" ry="26" fill="#FBEFD9"/>
+        <g fill="#E3A9A9"><circle cx="560" cy="712" r="6"/><circle cx="650" cy="704" r="7"/><circle cx="740" cy="712" r="6"/></g>
+        <g fill="#A9BF96"><circle cx="605" cy="716" r="4"/><circle cx="695" cy="716" r="4"/></g>
+      </g>
+
+      <!-- Toy shelf (decorative) -->
+      <g filter="url(#wc)">
+        <rect x="846" y="506" width="222" height="134" rx="6" fill="#C99D6B"/>
+        <rect x="856" y="516" width="60" height="114" rx="3" fill="#A97C50"/>
+        <rect x="926" y="516" width="60" height="114" rx="3" fill="#A97C50"/>
+        <rect x="996" y="516" width="62" height="114" rx="3" fill="#A97C50"/>
+        <rect x="860" y="574" width="52" height="52" rx="6" fill="#E3A9A9"/>
+        <rect x="930" y="574" width="52" height="52" rx="6" fill="#B9D4E6"/>
+        <rect x="1000" y="574" width="54" height="52" rx="6" fill="#C7D8B4"/>
+        <rect x="866" y="532" width="22" height="22" rx="3" fill="#F6D77A"/><rect x="890" y="540" width="18" height="18" rx="3" fill="#C9B6DD"/>
+        <circle cx="956" cy="546" r="18" fill="#F4C29F"/>
+        <path d="M1010 556 h40 M1014 546 h32 M1018 536 h24" stroke-linecap="round" stroke-width="9" stroke="#E3A9A9"/>
+        <path d="M1030 520 v40" stroke="#8E6A48" stroke-width="3"/>
+        <!-- stacking blocks on top -->
+        <rect x="870" y="480" width="28" height="26" rx="3" fill="#86AFCB"/>
+        <rect x="900" y="480" width="28" height="26" rx="3" fill="#F2C75C"/>
+        <rect x="884" y="454" width="28" height="26" rx="3" fill="#E38C8C"/>
+        <circle cx="1030" cy="488" r="18" fill="#B9D4E6"/>
+        <path d="M1014 484 q16 8 32 0" stroke="#E3A9A9" stroke-width="5" fill="none"/>
+      </g>
+
+      <!-- Big potted plant (decorative) -->
+      <g filter="url(#wc)">
+        <path d="M1096 650 h88 l-10 -66 h-68z" fill="#D98B6F"/>
+        <path d="M1104 594 h72" stroke="#C47A60" stroke-width="6"/>
+        <ellipse cx="1110" cy="520" rx="22" ry="62" fill="#8FAE7A" transform="rotate(-30 1110 520)"/>
+        <ellipse cx="1172" cy="512" rx="22" ry="66" fill="#9DBA86" transform="rotate(28 1172 512)"/>
+        <ellipse cx="1140" cy="488" rx="22" ry="74" fill="#A5C18F"/>
+        <ellipse cx="1190" cy="560" rx="18" ry="40" fill="#8AA67C" transform="rotate(60 1190 560)"/>
+        <ellipse cx="1092" cy="566" rx="18" ry="40" fill="#93B27E" transform="rotate(-62 1092 566)"/>
+      </g>
+
+      <!-- ========== HOTSPOT 3 · BOOKSHELF ========== -->
+      <g class="hotspot hs-shelf" data-panel="story" role="button" tabindex="0" aria-label="Bookshelf: read our story, philosophy and values">
+        <rect x="24" y="140" width="224" height="490" fill="transparent"/>
+        <g filter="url(#wc)">
+          <rect x="36" y="186" width="200" height="436" rx="6" fill="#B98658"/>
+          <rect x="48" y="198" width="176" height="412" fill="#8F6440"/>
+          <rect x="28" y="178" width="216" height="12" rx="4" fill="#C99868"/>
+          <rect x="44" y="280" width="184" height="10" fill="#C99868"/>
+          <rect x="44" y="372" width="184" height="10" fill="#C99868"/>
+          <rect x="44" y="464" width="184" height="10" fill="#C99868"/>
+          <rect x="44" y="556" width="184" height="10" fill="#C99868"/>
+          <rect x="32" y="608" width="208" height="16" rx="4" fill="#A9744B"/>
+          <!-- shelf 1 -->
+          <rect x="54" y="214" width="14" height="66" rx="2" fill="#E3A9A9"/>
+          <rect x="70" y="208" width="18" height="72" rx="2" fill="#86AFCB"/>
+          <rect x="90" y="220" width="12" height="60" rx="2" fill="#F2C75C"/>
+          <rect x="128" y="212" width="20" height="68" rx="2" fill="#C9B6DD"/>
+          <rect x="150" y="226" width="14" height="54" rx="2" fill="#F4C29F" transform="rotate(12 157 280)"/>
+          <path d="M178 280 v-30 h40 v30z" fill="#F7E3BC"/><path d="M174 252 l24 -18 24 18z" fill="#E38C8C"/><rect x="192" y="262" width="10" height="18" fill="#86AFCB"/>
+          <!-- shelf 2 -->
+          <rect x="56" y="300" width="52" height="70" rx="3" fill="#F7E3BC"/>
+          <circle cx="82" cy="326" r="11" fill="#F6C454"/><path d="M64 356 q18 -14 36 0" stroke="#8AA67C" stroke-width="5" fill="none"/>
+          <rect x="114" y="304" width="14" height="68" rx="2" fill="#A9BF96"/>
+          <rect x="130" y="312" width="16" height="60" rx="2" fill="#E38C8C"/>
+          <rect x="148" y="300" width="12" height="72" rx="2" fill="#F2C75C"/>
+          <circle cx="194" cy="350" r="18" fill="#D2A070"/><circle cx="194" cy="326" r="13" fill="#D2A070"/>
+          <circle cx="183" cy="315" r="5" fill="#D2A070"/><circle cx="205" cy="315" r="5" fill="#D2A070"/>
+          <circle cx="189" cy="325" r="1.8" fill="#4E3B2C"/><circle cx="199" cy="325" r="1.8" fill="#4E3B2C"/><ellipse cx="194" cy="331" rx="3" ry="2" fill="#8E6A48"/>
+          <!-- shelf 3 -->
+          <rect x="54" y="396" width="18" height="68" rx="2" fill="#C9B6DD"/>
+          <rect x="74" y="404" width="14" height="60" rx="2" fill="#86AFCB"/>
+          <rect x="90" y="392" width="20" height="72" rx="2" fill="#F4C29F"/>
+          <rect x="112" y="402" width="14" height="62" rx="2" fill="#E3A9A9"/>
+          <rect x="128" y="398" width="16" height="66" rx="2" fill="#A9BF96"/>
+          <circle cx="192" cy="420" r="24" fill="#B9D4E6"/>
+          <path d="M176 410 q10 -6 18 2 q6 8 16 4 M174 428 q12 8 26 0" fill="none" stroke="#8AA67C" stroke-width="5"/>
+          <path d="M192 444 v14 M178 462 h28" stroke="#8E6A48" stroke-width="4"/>
+          <!-- shelf 4 -->
+          <rect x="56" y="508" width="80" height="48" rx="6" fill="#D9B77E"/>
+          <path d="M60 520 h72 M60 532 h72 M60 544 h72" stroke="#C49A62" stroke-width="2"/>
+          <rect x="64" y="490" width="7" height="22" fill="#E38C8C"/><rect x="74" y="486" width="7" height="26" fill="#F2C75C"/><rect x="84" y="492" width="7" height="20" fill="#86AFCB"/><rect x="94" y="488" width="7" height="24" fill="#8AA67C"/>
+          <rect x="150" y="500" width="68" height="56" rx="6" fill="#E3A9A9"/>
+          <rect x="160" y="490" width="16" height="16" rx="2" fill="#F2C75C"/><rect x="180" y="492" width="16" height="16" rx="2" fill="#86AFCB"/>
+          <!-- bottom -->
+          <rect x="56" y="592" width="90" height="12" rx="2" fill="#86AFCB"/>
+          <rect x="60" y="580" width="82" height="12" rx="2" fill="#F4C29F"/>
+          <rect x="54" y="568" width="86" height="12" rx="2" fill="#C9B6DD"/>
+          <rect x="160" y="576" width="56" height="28" rx="4" fill="#F7E3BC"/>
+          <!-- trailing plant on top -->
+          <path d="M190 178 h34 l-4 -24 h-26z" fill="#D98B6F"/>
+          <ellipse cx="200" cy="148" rx="9" ry="16" fill="#8FAE7A" transform="rotate(-25 200 148)"/>
+          <ellipse cx="214" cy="146" rx="9" ry="17" fill="#A5C18F" transform="rotate(22 214 146)"/>
+          <path d="M224 170 q18 30 4 70 q-6 30 8 60" stroke="#8AA67C" stroke-width="3" fill="none"/>
+          <g fill="#9DBA86"><ellipse cx="234" cy="196" rx="6" ry="9"/><ellipse cx="230" cy="232" rx="6" ry="9"/><ellipse cx="234" cy="270" rx="6" ry="9"/></g>
+        </g>
+        <!-- The special "Our Story" book that pops out -->
+        <g class="book-pop">
+          <rect x="104" y="208" width="22" height="72" rx="2" fill="#D9776F"/>
+          <rect x="104" y="222" width="22" height="6" fill="#F6D77A"/>
+          <rect x="104" y="260" width="22" height="6" fill="#F6D77A"/>
+          <circle cx="115" cy="244" r="5" fill="#FFF8E6"/>
+        </g>
+        <g class="hotspot__tag" transform="translate(136 128)">
+          <rect x="-82" y="-22" width="164" height="38" rx="19"/>
+          <text y="6">Our story</text>
+        </g>
+      </g>
+
+      <!-- ========== HOTSPOT 1 · WELCOME DESK ========== -->
+      <g class="hotspot hs-desk" data-panel="welcome" role="button" tabindex="0" aria-label="Welcome desk: our welcome, introduction and philosophy">
+        <rect x="474" y="160" width="270" height="490" fill="transparent"/>
+        <!-- hanging welcome sign -->
+        <g class="desk-sign">
+          <path d="M650 164 L566 204 M650 164 L734 204" stroke="#8E6A48" stroke-width="2"/>
+          <circle cx="650" cy="164" r="4" fill="#8E6A48"/>
+          <rect x="546" y="200" width="208" height="70" rx="14" fill="#FFF6E2" stroke="#C99556" stroke-width="4" filter="url(#wc-soft)"/>
+          <text class="svg-display" x="650" y="234" text-anchor="middle" font-size="25" textLength="178" lengthAdjust="spacingAndGlyphs" fill="#9A5F25">Welcome to Sunrise</text>
+          <text class="svg-hand" x="650" y="258" text-anchor="middle" font-size="19" fill="#56704C">Learn · Play · Grow</text>
+        </g>
+        <g filter="url(#wc)">
+          <rect x="494" y="412" width="312" height="216" rx="6" fill="#D7AE80"/>
+          <rect x="510" y="428" width="280" height="184" rx="8" fill="none" stroke="#BF915F" stroke-width="3"/>
+          <path d="M562 612 A88 88 0 0 1 738 612Z" fill="#F6D77A" opacity=".9"/>
+          <g stroke="#F4C29F" stroke-width="7" stroke-linecap="round">
+            <path d="M650 512 V492 M590 534 l-12 -14 M710 534 l12 -14 M552 572 l-18 -6 M748 572 l18 -6"/>
+          </g>
+          <rect x="478" y="392" width="344" height="22" rx="8" fill="#B07D52"/>
+          <rect x="488" y="624" width="324" height="16" rx="4" fill="#A9744B"/>
+          <!-- things on the desk -->
+          <path d="M514 392 q-6 -20 4 -30 h16 q10 10 4 30z" fill="#B9D4E6"/>
+          <path d="M526 362 q-4 -20 -14 -30 M526 362 q2 -22 10 -34 M526 362 q0 -18 0 -36" stroke="#7E9C70" stroke-width="2.5" fill="none"/>
+          <circle cx="512" cy="330" r="7" fill="#E3A9A9"/><circle cx="537" cy="327" r="7" fill="#F6D77A"/><circle cx="526" cy="322" r="7" fill="#C9B6DD"/>
+          <rect x="560" y="364" width="22" height="28" rx="3" fill="#E38C8C"/>
+          <path d="M565 364 v-16 M571 364 v-20 M577 364 v-14" stroke-width="4" stroke-linecap="round" stroke="#86AFCB"/>
+          <path d="M571 344 v-4" stroke="#F2C75C" stroke-width="4" stroke-linecap="round"/>
+          <path d="M600 392 l4 -14 h36 l-4 14z" fill="#FFFBF2" stroke="#C9A77A" stroke-width="1.5"/>
+          <path d="M640 392 l4 -14 h36 l-4 14z" fill="#FFFBF2" stroke="#C9A77A" stroke-width="1.5"/>
+          <path d="M612 384 h18 M652 384 h18" stroke="#B9D4E6" stroke-width="2"/>
+        </g>
+        <!-- painted plaque -->
+        <rect x="596" y="438" width="108" height="32" rx="16" fill="#FFF6E2" stroke="#C99556" stroke-width="2"/>
+        <text class="svg-hand" x="650" y="461" text-anchor="middle" font-size="21" fill="#6B5240">Reception</text>
+        <g class="hotspot__tag" transform="translate(600 310)">
+          <rect x="-86" y="-22" width="172" height="38" rx="19"/>
+          <text y="6">Welcome desk</text>
+        </g>
+      </g>
+
+      <!-- ========== HOTSPOT 5 · RECEPTION BELL ========== -->
+      <g class="hotspot hs-bell" data-panel="admissions" role="button" tabindex="0" aria-label="Reception bell: admissions, programmes, fees and enquiries">
+        <circle cx="768" cy="372" r="48" fill="transparent"/>
+        <g class="bell-art" filter="url(#wc-soft)">
+          <ellipse cx="768" cy="392" rx="32" ry="7" fill="#A9744B"/>
+          <path d="M742 389 Q742 352 768 350 Q794 352 794 389Z" fill="#E7B84F" stroke="#B8862E" stroke-width="2"/>
+          <path d="M752 380 q0 -16 12 -22" stroke="#FFF3C4" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="765" y="340" width="6" height="11" fill="#C9973A"/>
+          <circle cx="768" cy="338" r="6" fill="#E7B84F" stroke="#B8862E" stroke-width="1.5"/>
+        </g>
+        <g class="bell-ding" fill="none" stroke="#E2A23B" stroke-width="3" stroke-linecap="round">
+          <path d="M806 344 q8 6 6 16"/><path d="M816 334 q14 10 10 30"/>
+          <path d="M730 344 q-8 6 -6 16"/><path d="M720 334 q-14 10 -10 30"/>
+        </g>
+        <g class="hotspot__tag" transform="translate(800 300)">
+          <rect x="-104" y="-22" width="208" height="38" rx="19"/>
+          <text y="6">Ring for admissions</text>
+        </g>
+      </g>
+
+      <!-- ========== HOTSPOT 2 · NOTICE BOARD ========== -->
+      <g class="hotspot hs-notice" data-panel="notices" role="button" tabindex="0" aria-label="Notice board: announcements, activity days and calendar">
+        <rect x="836" y="92" width="190" height="218" fill="transparent"/>
+        <g class="notice-art">
+          <g filter="url(#wc)">
+            <rect x="846" y="106" width="172" height="196" rx="8" fill="#B98858"/>
+            <rect x="856" y="116" width="152" height="176" rx="3" fill="#DFC296"/>
+          </g>
+          <rect x="880" y="96" width="104" height="26" rx="8" fill="#E3A9A9" filter="url(#wc-soft)"/>
+          <text class="svg-hand" x="932" y="116" text-anchor="middle" font-size="21" fill="#FFFBF2">Notices</text>
+          <g filter="url(#wc-soft)">
+            <rect x="864" y="132" width="62" height="52" rx="2" fill="#F8C9C4" transform="rotate(-4 895 158)"/>
+            <rect x="936" y="130" width="62" height="56" rx="2" fill="#FBE7A6" transform="rotate(3 967 158)"/>
+            <rect x="864" y="196" width="64" height="56" rx="2" fill="#CFE2EE" transform="rotate(2 896 224)"/>
+            <rect x="938" y="200" width="60" height="50" rx="2" fill="#D3E2C3" transform="rotate(-3 968 225)"/>
+            <rect x="896" y="258" width="78" height="28" rx="2" fill="#FFFBF2" transform="rotate(1 935 272)"/>
+          </g>
+          <g class="svg-hand" font-size="15" fill="#6B5240" text-anchor="middle">
+            <text x="895" y="160" transform="rotate(-4 895 158)">Red Day</text>
+            <text x="967" y="160" transform="rotate(3 967 158)">Milk Day</text>
+            <text x="968" y="226" transform="rotate(-3 968 225)">Festivals</text>
+            <text x="935" y="277" transform="rotate(1 935 272)">Annual Day</text>
+          </g>
+          <g transform="rotate(2 896 224)" fill="#86AFCB">
+            <rect x="872" y="212" width="48" height="8" rx="2" fill="#E3A9A9"/>
+            <rect x="874" y="224" width="9" height="7" rx="1"/><rect x="886" y="224" width="9" height="7" rx="1"/><rect x="898" y="224" width="9" height="7" rx="1"/><rect x="910" y="224" width="9" height="7" rx="1"/>
+            <rect x="874" y="235" width="9" height="7" rx="1"/><rect x="886" y="235" width="9" height="7" rx="1" fill="#F2C75C"/><rect x="898" y="235" width="9" height="7" rx="1"/>
+          </g>
+          <path d="M876 172 h40 M948 174 h36" stroke="#C9A77A" stroke-width="2" stroke-linecap="round"/>
+          <g stroke="#7A5C45" stroke-width="1">
+            <circle cx="895" cy="134" r="4.5" fill="#E38C8C"/><circle cx="967" cy="132" r="4.5" fill="#86AFCB"/>
+            <circle cx="896" cy="198" r="4.5" fill="#8AA67C"/><circle cx="968" cy="202" r="4.5" fill="#F2C75C"/>
+            <circle cx="935" cy="260" r="4" fill="#C9B6DD"/>
+          </g>
+        </g>
+        <g class="hotspot__tag" transform="translate(932 70)">
+          <rect x="-82" y="-22" width="164" height="38" rx="19"/>
+          <text y="6">Notice board</text>
+        </g>
+      </g>
+
+      <!-- ========== HOTSPOT 4 · CHILDREN'S ARTWORK WALL ========== -->
+      <g class="hotspot hs-art" data-panel="activities" role="button" tabindex="0" aria-label="Children's artwork wall: learning activities and special days">
+        <rect x="1030" y="88" width="166" height="366" fill="transparent"/>
+        <rect x="846" y="312" width="176" height="146" fill="transparent"/>
+        <!-- frame A: house and sun -->
+        <g class="art-frame art-frame--a">
+          <rect x="1040" y="100" width="144" height="112" rx="4" fill="#FFF8E6" stroke="#C99556" stroke-width="7" filter="url(#wc-soft)"/>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.5">
+            <path d="M1070 186 v-34 h40 v34" stroke="#E38C8C"/>
+            <path d="M1064 154 l26 -22 26 22" stroke="#C98585"/>
+            <path d="M1086 186 v-16 h10 v16" stroke="#86AFCB"/>
+            <circle cx="1156" cy="130" r="10" stroke="#F2B53C"/>
+            <path d="M1156 112 v-4 M1174 130 h4 M1143 117 l-3 -3 M1169 117 l3 -3 M1169 143 l3 3" stroke="#F2B53C"/>
+            <path d="M1052 196 q20 -6 40 0 t40 0 t40 0" stroke="#8AA67C"/>
+          </g>
+        </g>
+        <!-- frame B: rainbow -->
+        <g class="art-frame art-frame--b">
+          <rect x="1042" y="230" width="66" height="88" rx="4" fill="#FFF8E6" stroke="#9FBF8C" stroke-width="6" filter="url(#wc-soft)"/>
+          <g fill="none" stroke-width="4" stroke-linecap="round">
+            <path d="M1054 296 a21 21 0 0 1 42 0" stroke="#E38C8C"/>
+            <path d="M1060 296 a15 15 0 0 1 30 0" stroke="#F2C75C"/>
+            <path d="M1066 296 a9 9 0 0 1 18 0" stroke="#86AFCB"/>
+          </g>
+          <circle cx="1060" cy="256" r="4" fill="#C9B6DD"/>
+        </g>
+        <!-- frame C: flower -->
+        <g class="art-frame art-frame--c">
+          <rect x="1118" y="236" width="68" height="82" rx="4" fill="#FFF8E6" stroke="#C9B6DD" stroke-width="6" filter="url(#wc-soft)"/>
+          <path d="M1152 304 v-26" stroke="#8AA67C" stroke-width="3.5" stroke-linecap="round"/>
+          <g fill="#E3A9A9"><circle cx="1152" cy="258" r="7"/><circle cx="1162" cy="266" r="7"/><circle cx="1142" cy="266" r="7"/><circle cx="1158" cy="276" r="7"/><circle cx="1146" cy="276" r="7"/></g>
+          <circle cx="1152" cy="268" r="5" fill="#F2C75C"/>
+        </g>
+        <!-- frame D: children holding hands -->
+        <g class="art-frame art-frame--d">
+          <rect x="1044" y="336" width="140" height="108" rx="4" fill="#FFF8E6" stroke="#F4C29F" stroke-width="7" filter="url(#wc-soft)"/>
+          <g fill="none" stroke-width="3.5" stroke-linecap="round">
+            <circle cx="1078" cy="366" r="8" stroke="#E38C8C"/><path d="M1078 374 v24 M1078 398 l-8 16 M1078 398 l8 16" stroke="#E38C8C"/>
+            <circle cx="1114" cy="362" r="8" stroke="#86AFCB"/><path d="M1114 370 v26 M1114 396 l-8 18 M1114 396 l8 18" stroke="#86AFCB"/>
+            <circle cx="1150" cy="366" r="8" stroke="#8AA67C"/><path d="M1150 374 v24 M1150 398 l-8 16 M1150 398 l8 16" stroke="#8AA67C"/>
+            <path d="M1064 384 l14 -2 l36 2 l36 -2 l14 2" stroke="#9F8BBF"/>
+            <path d="M1056 432 h116" stroke="#9FBF8C"/>
+          </g>
+        </g>
+        <!-- handprint tree poster -->
+        <g class="art-frame art-frame--e">
+          <rect x="852" y="318" width="164" height="132" rx="4" fill="#FFFBF2" filter="url(#wc-soft)"/>
+          <rect x="840" y="312" width="30" height="12" fill="#F6D77A" opacity=".8" transform="rotate(-20 855 318)"/>
+          <rect x="998" y="312" width="30" height="12" fill="#F6D77A" opacity=".8" transform="rotate(20 1013 318)"/>
+          <path d="M934 430 v-44 M934 400 l-18 -14 M934 394 l16 -16" stroke="#9C7552" stroke-width="6" stroke-linecap="round"/>
+          <use href="#handprint" x="904" y="372" fill="#E3A9A9" transform="rotate(-20 904 372)"/>
+          <use href="#handprint" x="934" y="352" fill="#F2C75C"/>
+          <use href="#handprint" x="964" y="368" fill="#86AFCB" transform="rotate(18 964 368)"/>
+          <use href="#handprint" x="910" y="404" fill="#A9BF96" transform="rotate(-30 910 404)"/>
+          <use href="#handprint" x="960" y="402" fill="#C9B6DD" transform="rotate(30 960 402)"/>
+          <text class="svg-hand" x="934" y="445" text-anchor="middle" font-size="16" fill="#6B5240">Our Sunrise Family</text>
+        </g>
+        <g class="hotspot__tag" transform="translate(1040 482)">
+          <rect x="-112" y="-22" width="224" height="38" rx="19"/>
+          <text y="6">Children's artwork</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Easy list of the room's objects (mainly for phones and tablets) -->
+  <nav class="room-guide" aria-label="Things to explore in the reception">
+    <p class="room-guide__title">Explore the reception</p>
+    <ul>
+      <li><button type="button" data-panel="welcome"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>Welcome desk</span></button></li>
+      <li><button type="button" data-panel="notices"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Notice board</span></button></li>
+      <li><button type="button" data-panel="story"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Bookshelf · Our story</span></button></li>
+      <li><button type="button" data-panel="activities"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Artwork · Activities</span></button></li>
+      <li><button type="button" data-panel="admissions"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Bell · Admissions</span></button></li>
+    </ul>
+  </nav>
+</section>
+
+</main>
+
+
+<!-- =====================================================================
+     THE INFORMATION PANEL
+     One reusable dialog. script.js copies the right <template> into it.
+     ===================================================================== -->
+<dialog id="info-panel" class="panel" aria-labelledby="panel-title">
+  <div class="panel__paper">
+    <header class="panel__header">
+      <p id="panel-kicker" class="panel__kicker"></p>
+      <h2 id="panel-title" class="panel__title"></h2>
+      <button class="panel__close" type="button" data-action="close-panel" aria-label="Close this panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div id="panel-body" class="panel__body"></div>
+  </div>
+</dialog>
+
+
+<!-- =====================================================================
+     PANEL CONTENT TEMPLATES  (edit the text of the website here)
+     ===================================================================== -->
+
+<!-- 1 · WELCOME DESK -->
+<template id="tpl-welcome">
+  <p class="lead"><span data-greeting>Hello</span>, and welcome to Sunrise! Come in, take your time and look around — we're so glad you're here.</p>
+  <p>Sunrise Nursery &amp; KG School is a small, independent preschool in Hebbaliagasi, Dharwad, for children aged 2 to 6. Since 2013, it has been a place where little ones are cared for personally, taught with patience and welcomed like family.</p>
+  <div class="tagline-ribbon" role="img" aria-label="Our tagline: Learn, Play, Grow">
+    <span class="tagline-ribbon__word tagline-ribbon__word--learn">Learn</span>
+    <span class="tagline-ribbon__word tagline-ribbon__word--play">Play</span>
+    <span class="tagline-ribbon__word tagline-ribbon__word--grow">Grow</span>
+  </div>
+  <blockquote class="painted-quote">
+    <p>At Sunrise, every child is welcomed into a family. We believe that learning begins with love, grows through play and takes shape through the values we nurture every day.</p>
+  </blockquote>
+  <h3>More than getting ready for school</h3>
+  <p>Early childhood is about much more than finishing lessons. At Sunrise, we don't just prepare children for school — we help nurture the people they are growing up to become.</p>
+  <p>Children here learn through activities, pick up good values from an early age and grow in confidence, one small step at a time. Our teachers give every child the patient, personal care that any parent would wish for their own.</p>
+  <ul class="fact-row">
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="fact__label">Age group</span><span class="fact__value">2 to 6 years</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="fact__label">School hours</span><span class="fact__value">Mon – Fri, 10:30 AM – 1:00 PM</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="fact__label">Academic year</span><span class="fact__value">June to March</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span class="fact__label">Growing since</span><span class="fact__value">2013 (<span data-years>13</span> years)</span></li>
+  </ul>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="story">Read our story</button>
+    <button class="btn btn--soft" type="button" data-panel="programmes">See our programmes</button>
+  </div>
+</template>
+
+<!-- 2 · NOTICE BOARD (the notes themselves come from the NOTICES list in script.js) -->
+<template id="tpl-notices">
+  <p class="lead">Here's a peek at the days and events that fill a year at Sunrise.</p>
+  <div class="pinned-banner">
+    <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+    <p><strong>Academic year:</strong> June to March<br><strong>School days:</strong> Monday to Friday, 10:30 AM – 1:00 PM</p>
+  </div>
+  <div class="note-board" data-render="notices"></div>
+  <p class="soft-note">Dates for these events are not listed on this website. For the latest calendar, holiday list or upcoming events, please message the school on WhatsApp.</p>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="contact">Ask on WhatsApp</button>
+    <button class="btn btn--soft" type="button" data-panel="activities">How children learn here</button>
+  </div>
+</template>
+
+<!-- 3 · BOOKSHELF · OUR STORY -->
+<template id="tpl-story">
+  <div class="story">
+    <p class="story__opening">Every school has a beginning. Ours began with a love for children.</p>
+    <p>In 2013, Manjula V. Chikkamath opened the doors of Sunrise in Hebbaliagasi, Dharwad. She didn't set out to build a business. She wanted to create something honest and meaningful — a place that came from her love for little children, where they could be cared for personally, taught good values and given room to grow.</p>
+    <p>She was happy to begin with just a few students. Numbers were never the point. What mattered was that every child who came through the gate was known, nurtured and looked after with care.</p>
+    <p>Over the years, Sunrise grew — one child and one family at a time. And along the way, it became much more than a school to her. It has brought her happiness, stood by her through difficult times and become a part of who she is.</p>
+    <p class="story__highlight">That is why, at Sunrise, parents are never seen as customers. They are part of the Sunrise family.</p>
+  </div>
+
+  <figure class="founder-card">
+    <div class="monogram monogram--yellow" aria-hidden="true"><span>MC</span></div>
+    <figcaption>
+      <strong class="founder-card__name">Manjula V. Chikkamath</strong>
+      <span class="founder-card__role">Founder &amp; Principal</span>
+      <span class="founder-card__note">Established Sunrise in 2013 and leads its nurturing, values-based approach.</span>
+    </figcaption>
+  </figure>
+
+  <h3>How we teach: a little bridge</h3>
+  <p>We think of our teaching as a bridge — between where a child is today and the person they will grow into. Our teachers try to give every child the care and attention that a parent would want their own child to receive.</p>
+
+  <h3>What we believe in</h3>
+  <ul class="belief-list">
+    <li><strong>Learning through activities.</strong> Children learn best by doing — making, moving, singing and exploring.</li>
+    <li><strong>Values from an early age.</strong> Good values, practised in small ways, every single day.</li>
+    <li><strong>Patience and care.</strong> Every child grows at their own pace, and we walk alongside them.</li>
+    <li><strong>A personal connection.</strong> Teachers who truly know each child — not just their class.</li>
+    <li><strong>Parents and children, closer.</strong> We value and strengthen the bond between parents and their children.</li>
+    <li><strong>Curiosity and exploration.</strong> Questions are always welcome here.</li>
+    <li><strong>Confidence and independence.</strong> Encouraging children to try things for themselves, and to feel proud when they do.</li>
+    <li><strong>The world beyond four walls.</strong> Festivals, special days and field trips help children understand the world outside the classroom.</li>
+    <li><strong>Growing as a whole person.</strong> Emotional, social and personal growth matter just as much as lessons.</li>
+  </ul>
+
+  <div class="family-note">
+    <svg class="icon icon--large" aria-hidden="true"><use href="#i-heart"/></svg>
+    <p><strong>The Sunrise family.</strong> When your child joins Sunrise, your family joins ours. We walk this early journey together — with you, not just for you.</p>
+  </div>
+</template>
+
+<!-- 4 · ARTWORK WALL · ACTIVITIES -->
+<template id="tpl-activities">
+  <p class="lead">At Sunrise, learning doesn't live only in textbooks. It happens with paint on little fingers, songs in the air and stories that make eyes go wide.</p>
+  <ul class="activity-grid">
+    <li class="activity activity--pink"><svg class="icon icon--large" aria-hidden="true"><use href="#i-palette"/></svg><h4>Art &amp; crafts</h4><p>Colours, paper, glue and plenty of imagination.</p></li>
+    <li class="activity activity--lavender"><svg class="icon icon--large" aria-hidden="true"><use href="#i-music"/></svg><h4>Music</h4><p>Songs and rhymes to sing, clap and hum along to.</p></li>
+    <li class="activity activity--peach"><svg class="icon icon--large" aria-hidden="true"><use href="#i-dance"/></svg><h4>Dance</h4><p>Moving, swaying and finding their own rhythm.</p></li>
+    <li class="activity activity--blue"><svg class="icon icon--large" aria-hidden="true"><use href="#i-story"/></svg><h4>Storytelling</h4><p>Stories that spark imagination and grow new words.</p></li>
+    <li class="activity activity--yellow"><svg class="icon icon--large" aria-hidden="true"><use href="#i-hand"/></svg><h4>Sensory activities</h4><p>Touching, feeling and discovering textures and shapes.</p></li>
+    <li class="activity activity--sage"><svg class="icon icon--large" aria-hidden="true"><use href="#i-ball"/></svg><h4>Physical activities</h4><p>Active play for strong, happy little bodies.</p></li>
+    <li class="activity activity--peach"><svg class="icon icon--large" aria-hidden="true"><use href="#i-diya"/></svg><h4>Festivals &amp; celebrations</h4><p>Celebrating festivals together, with all their colour and joy.</p></li>
+    <li class="activity activity--sage"><svg class="icon icon--large" aria-hidden="true"><use href="#i-leaf"/></svg><h4>Field trips</h4><p>Little outings to see and learn about the world around us.</p></li>
+    <li class="activity activity--pink"><svg class="icon icon--large" aria-hidden="true"><use href="#i-drops"/></svg><h4>Colour days</h4><p>Whole mornings dedicated to one happy colour.</p></li>
+    <li class="activity activity--blue"><svg class="icon icon--large" aria-hidden="true"><use href="#i-flag"/></svg><h4>National celebrations</h4><p>National days, and special days remembering great personalities and freedom fighters.</p></li>
+  </ul>
+  <h3>Special days we celebrate</h3>
+  <ul class="chip-list">
+    <li class="chip chip--red">Red Day</li>
+    <li class="chip chip--yellow">Yellow Day</li>
+    <li class="chip chip--milk"><svg class="icon" aria-hidden="true"><use href="#i-milk"/></svg>Milk Day</li>
+    <li class="chip chip--green"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>National celebrations</li>
+    <li class="chip chip--lavender">Days honouring national personalities &amp; freedom fighters</li>
+    <li class="chip chip--peach">Festivals &amp; special occasions</li>
+  </ul>
+  <p class="soft-note">Every activity is a small adventure — a chance to explore, take part and grow, together.</p>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="notices">See the notice board</button>
+    <button class="btn btn--soft" type="button" data-panel="facilities">Our facilities</button>
+  </div>
+</template>
+
+<!-- 5 · BELL · ADMISSIONS -->
+<template id="tpl-admissions">
+  <p class="lead">We'd love to welcome your child to Sunrise. Admissions are simple — and you can ask us anything along the way.</p>
+
+  <h3>Our programmes</h3>
+  <div class="programme-grid" data-render="programmes"></div>
+  <div class="fee-note">
+    <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+    <p><strong>About the fee amounts:</strong> The amounts shown are the fee amounts provided by the school. Whether they are per month, per term or per year has <em>not yet been confirmed</em> on this website — please confirm the fee period and any payment details directly with the school.</p>
+  </div>
+
+  <h3>How to apply</h3>
+  <ol class="steps">
+    <li class="step"><span class="step__num" aria-hidden="true">1</span><div><h4>Enquire with us</h4><p>Message or call the number for your child's programme (see below).</p></div></li>
+    <li class="step"><span class="step__num" aria-hidden="true">2</span><div><h4>Collect &amp; fill the application form</h4><p>Collect the application form from the school and fill it in.</p></div></li>
+    <li class="step"><span class="step__num" aria-hidden="true">3</span><div><h4>Submit the documents</h4><p>Hand in the completed form along with the required documents.</p></div></li>
+  </ol>
+
+  <h3>Documents to keep ready</h3>
+  <ul class="doc-list">
+    <li>Child's Aadhaar card</li>
+    <li>Child's birth certificate</li>
+    <li>Passport-size photographs</li>
+    <li>Any other general documents, if requested by the school</li>
+  </ul>
+
+  <h3>Good to know</h3>
+  <ul class="fact-row">
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="fact__label">Academic year</span><span class="fact__value">June to March</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="fact__label">School days</span><span class="fact__value">Mon – Fri, 10:30 AM – 1:00 PM</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg><span class="fact__label">Transport</span><span class="fact__value">Auto transport facilities available</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="fact__label">Age group</span><span class="fact__value">2 to 6 years</span></li>
+  </ul>
+
+  <h3>Enquire on WhatsApp</h3>
+  <div class="contact-grid" data-render="contacts"></div>
+
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="faq">Read the parent FAQ</button>
+    <button class="btn btn--soft" type="button" data-panel="contact">Write an enquiry</button>
+  </div>
+</template>
+
+<!-- QUICK NAV · PROGRAMMES -->
+<template id="tpl-programmes">
+  <p class="lead">Four gentle steps, from a child's very first school days to getting ready for big school. Each programme runs for one academic year, from June to March.</p>
+  <div class="programme-grid" data-render="programmes"></div>
+  <div class="fee-note">
+    <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+    <p><strong>About the fee amounts:</strong> These are the fee amounts provided by the school. The fee period (for example per month, per term or per year) is <em>yet to be confirmed</em> — please check with the school.</p>
+  </div>
+  <ul class="fact-row">
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="fact__label">School days</span><span class="fact__value">Monday to Friday</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="fact__label">Timings</span><span class="fact__value">10:30 AM – 1:00 PM</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="fact__label">Academic year</span><span class="fact__value">June to March</span></li>
+    <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg><span class="fact__label">Transport</span><span class="fact__value">Auto transport available</span></li>
+  </ul>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="admissions">How admissions work</button>
+    <button class="btn btn--soft" type="button" data-panel="contact">Contact us</button>
+  </div>
+</template>
+
+<!-- QUICK NAV · FACILITIES -->
+<template id="tpl-facilities">
+  <p class="lead">Sunrise is a small, homely school, and our spaces are made for little people — simple, cosy and full of things to explore.</p>
+  <ul class="facility-grid">
+    <li class="facility"><svg class="icon icon--large" aria-hidden="true"><use href="#i-board"/></svg><div><h4>Classrooms</h4><p>Friendly rooms where the day's learning, stories and songs happen.</p></div></li>
+    <li class="facility"><svg class="icon icon--large" aria-hidden="true"><use href="#i-blocks"/></svg><div><h4>Indoor play area &amp; activity room</h4><p>One cheerful indoor space that serves as both our play area and our activity room.</p></div></li>
+    <li class="facility"><svg class="icon icon--large" aria-hidden="true"><use href="#i-crayons"/></svg><div><h4>Learning materials</h4><p>Colours, books, toys and hands-on materials that make learning something children can touch.</p></div></li>
+    <li class="facility"><svg class="icon icon--large" aria-hidden="true"><use href="#i-chair"/></svg><div><h4>Child-friendly furniture</h4><p>Little chairs and tables, sized just right for little learners.</p></div></li>
+    <li class="facility"><svg class="icon icon--large" aria-hidden="true"><use href="#i-auto"/></svg><div><h4>Auto transport</h4><p>Auto transport facilities are available. Please contact the school for details.</p></div></li>
+  </ul>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="activities">See our activities</button>
+    <button class="btn btn--soft" type="button" data-panel="contact">Ask us a question</button>
+  </div>
+</template>
+
+<!-- QUICK NAV · OUR TEAM -->
+<template id="tpl-team">
+  <p class="lead">Sunrise is a small team — and that's exactly what makes it feel like home. Every child here is known and cared for personally.</p>
+  <ul class="team-grid">
+    <li class="team-card">
+      <div class="monogram monogram--yellow" aria-hidden="true"><span>MC</span></div>
+      <h4>Manjula V. Chikkamath</h4>
+      <p class="team-card__role">Founder &amp; Principal</p>
+      <p>Manjula established Sunrise in 2013 out of a love for children, and leads its nurturing, values-based approach.</p>
+    </li>
+    <li class="team-card">
+      <div class="monogram monogram--blue" aria-hidden="true"><span>P</span></div>
+      <h4>Pooja</h4>
+      <p class="team-card__role">Teacher</p>
+      <p>Pooja guides the children through their day of learning and activities. She has completed her Pre-University education.</p>
+    </li>
+    <li class="team-card">
+      <div class="monogram monogram--pink" aria-hidden="true"><span>L</span></div>
+      <h4>Lakshmi</h4>
+      <p class="team-card__role">Caretaker</p>
+      <p>Lakshmi helps look after the children's everyday needs, so every little one feels comfortable and cared for.</p>
+    </li>
+  </ul>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="story">Read how Sunrise began</button>
+  </div>
+</template>
+
+<!-- QUICK NAV · PARENT FAQ -->
+<template id="tpl-faq">
+  <p class="lead">Answers to the questions parents ask most. Anything marked <span class="tbc">To be confirmed</span> is best checked directly with the school.</p>
+  <div class="faq">
+    <details open>
+      <summary>Which age group does Sunrise take?</summary>
+      <p>Children aged 2 to 6 years, across four programmes: Pre-Nursery, Nursery, LKG and UKG. Each programme lasts one academic year.</p>
+    </details>
+    <details>
+      <summary>What are the school days and timings?</summary>
+      <p>Monday to Friday, 10:30 AM to 1:00 PM.</p>
+    </details>
+    <details>
+      <summary>When does the academic year run?</summary>
+      <p>From June to March.</p>
+    </details>
+    <details>
+      <summary>Is transport available?</summary>
+      <p>Yes — auto transport facilities are available. Please contact the school for details.</p>
+    </details>
+    <details>
+      <summary>How do I apply?</summary>
+      <p>Enquire with the school, collect and fill out the application form, and submit it with the required documents.</p>
+    </details>
+    <details>
+      <summary>Which documents are needed?</summary>
+      <p>Your child's Aadhaar card, birth certificate and passport-size photographs, plus any other general documents if the school requests them.</p>
+    </details>
+    <details>
+      <summary>Which number should I contact?</summary>
+      <p>For Pre-Nursery and Nursery: <strong>9538270752</strong>. For LKG and UKG: <strong>9448823020</strong>. WhatsApp is the preferred way to reach us.</p>
+    </details>
+    <details>
+      <summary>Is the fee monthly, per term or yearly? <span class="tbc">To be confirmed</span></summary>
+      <p>The fee amount for each programme is shown with the programme. The fee period and payment details have not been confirmed on this website — please ask the school directly.</p>
+    </details>
+    <details>
+      <summary>Are snacks or meals provided? <span class="tbc">To be confirmed</span></summary>
+      <p>This hasn't been confirmed on the website yet. Please message the school on WhatsApp to ask.</p>
+    </details>
+    <details>
+      <summary>Is there a uniform? <span class="tbc">To be confirmed</span></summary>
+      <p>This hasn't been confirmed on the website yet. Please message the school on WhatsApp to ask.</p>
+    </details>
+    <details>
+      <summary>Can we visit the school before applying? <span class="tbc">To be confirmed</span></summary>
+      <p>Please message the school on WhatsApp to ask about visiting.</p>
+    </details>
+  </div>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-panel="contact">Ask your own question</button>
+    <button class="btn btn--soft" type="button" data-panel="admissions">Admissions</button>
+  </div>
+</template>
+
+<!-- QUICK NAV · CONTACT -->
+<template id="tpl-contact">
+  <p class="lead">We'd love to hear from you. WhatsApp is the easiest way to reach us — just choose the number for your child's programme.</p>
+  <div class="contact-grid" data-render="contacts"></div>
+
+  <div class="location-card">
+    <svg class="icon icon--large" aria-hidden="true"><use href="#i-pin"/></svg>
+    <div>
+      <h4>Where to find us</h4>
+      <p>Hebbaliagasi, Dharwad, Karnataka, India</p>
+      <p class="placeholder-note"><span class="tbc">To be added</span> The full street address and a verified map link will be added here once confirmed.</p>
+    </div>
+  </div>
+
+  <h3>Write your enquiry</h3>
+  <form class="enquiry-form" novalidate>
+    <div class="field">
+      <label for="enq-programme">Programme <span class="field__required">(required)</span></label>
+      <select id="enq-programme" name="programme" required>
+        <option value="">Choose a programme…</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="enq-parent">Your name</label>
+      <input id="enq-parent" name="parent" type="text" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="enq-child">Child's name</label>
+      <input id="enq-child" name="child" type="text" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="enq-age">Child's age</label>
+      <input id="enq-age" name="age" type="text" placeholder="e.g. 3 years 4 months" autocomplete="off">
+    </div>
+    <div class="field field--full">
+      <label for="enq-question">Your question</label>
+      <textarea id="enq-question" name="question" rows="3" placeholder="Anything you would like to ask us"></textarea>
+    </div>
+    <p class="form-error field--full" role="alert" hidden>Please choose a programme, so your message goes to the right number.</p>
+    <p class="form-note field--full">This website is a simple static site and does not store anything you type. When you press the button, WhatsApp opens with your message ready — you can check it and press send yourself.</p>
+    <div class="field--full">
+      <button class="btn btn--wa" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Continue on WhatsApp</button>
+    </div>
+  </form>
+  <p class="soft-note">The school does not have an email address — WhatsApp or a phone call is the best way to reach us.</p>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
