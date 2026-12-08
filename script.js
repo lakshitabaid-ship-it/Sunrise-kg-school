@@ -432,7 +432,7 @@ function createProgrammeCard(programme) {
     <dl class="programme-card__facts">
       <div><dt>Who it's for</dt><dd>${programme.eligibility}</dd></div>
       <div><dt>Duration</dt><dd>${programme.duration}</dd></div>
-      <div><dt>Fee amount</dt><dd class="programme-card__fee">${programme.fee}<span class="tbc">Fee period to be confirmed</span></dd></div>
+           <div><dt>Fee amount</dt><dd class="programme-card__fee">${programme.fee}<span style="display:block; margin-top:0.2em; font-family:var(--font-body); font-size:0.85rem; font-weight:700; color:var(--sage-ink);">Paid in 2 terms</span></dd></div>
     </dl>
     <a class="btn btn--wa btn--small" href="${whatsappLink(contact, message)}" target="_blank" rel="noopener">
       <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Ask about ${shortName}
