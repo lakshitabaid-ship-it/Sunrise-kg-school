@@ -132,6 +132,9 @@
     </g>
 
     <!-- ===== Small painted icons used inside the information panels ===== -->
+    <!-- Twinkling sparkle placed next to everything that can be clicked -->
+    <path id="sparkle" d="M0 -15 C1.5 -4 4 -1.5 15 0 C4 1.5 1.5 4 0 15 C-1.5 4 -4 1.5 -15 0 C-4 -1.5 -1.5 -4 0 -15Z"/>
+
     <symbol id="i-sun" viewBox="0 0 48 48"><g stroke="#E2A23B" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g><circle cx="24" cy="24" r="10" fill="#F6D77A" stroke="#C9923A" stroke-width="2"/></symbol>
     <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 41S6 30 6 18c0-6 4.5-10 9.5-10 4 0 7 2.5 8.5 5.5C25.5 10.5 28.5 8 32.5 8 37.5 8 42 12 42 18c0 12-18 23-18 23z" fill="#E8B0AE" stroke="#A8615E" stroke-width="2" stroke-linejoin="round"/><path d="M13 17c0-3 2-5 4-5.5" fill="none" stroke="#FFF4EC" stroke-width="2.5" stroke-linecap="round"/></symbol>
     <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 13C18 9 11 9 5 11v26c6-2 13-2 19 2 6-4 13-4 19-2V11c-6-2-13-2-19 2z" fill="#FBF5E6" stroke="#7A5C45" stroke-width="2.2" stroke-linejoin="round"/><path d="M6.5 12.2c6-1.5 11.5-1 17 1.6V38c-5.5-3-11-3.4-17-1.8z" fill="#B9D4E6" opacity=".75"/><path d="M24 13v26" stroke="#7A5C45" stroke-width="2"/><path d="M29 19h9M29 24h9M29 29h6" stroke="#C98585" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -501,7 +504,7 @@
         </g>
 
         <!-- ===== Exterior notice board (clickable) ===== -->
-        <g class="ext-notice" data-panel="notices" role="button" tabindex="0" aria-label="Open the notice board: announcements, activity days and celebrations">
+        <g class="ext-notice" data-panel="notices-outside" role="button" tabindex="0" aria-label="Open the notice board: announcements, activity days and celebrations">
           <rect x="96" y="440" width="228" height="226" fill="transparent"/>
           <g class="ext-notice__art">
             <g filter="url(#wc-soft)">
@@ -534,7 +537,8 @@
               <circle cx="249" cy="548" r="3.6" fill="#C9B6DD"/>
             </g>
           </g>
-          <rect class="focus-ring" x="100" y="446" width="220" height="218" rx="14"/>
+          <g class="sparkles" aria-hidden="true"><g transform="translate(102 460)"><use class="sparkle" href="#sparkle" style="--d:0s"/></g><g transform="translate(320 468)"><use class="sparkle" href="#sparkle" style="--d:-0.7s"/></g><g transform="translate(210 436)"><use class="sparkle" href="#sparkle" style="--d:-1.4s"/></g></g>
+        <rect class="focus-ring" x="100" y="446" width="220" height="218" rx="14"/>
         </g>
 
         <!-- ===== The front gate (clickable) ===== -->
@@ -554,7 +558,8 @@
             <path d="M526 604 A26 26 0 0 0 501 578 V604Z" fill="#F2C75C" stroke="#C9923A" stroke-width="1.5"/>
             <path d="M534 588 l8 -6 M524 576 l4 -9 M511 570 l1 -10" stroke="#E2A23B" stroke-width="2.5" stroke-linecap="round"/>
           </g>
-          <rect class="focus-ring" x="424" y="522" width="152" height="136" rx="16"/>
+          <g class="sparkles" aria-hidden="true"><g transform="translate(418 516)"><use class="sparkle" href="#sparkle" style="--d:0s"/></g><g transform="translate(584 510)"><use class="sparkle" href="#sparkle" style="--d:-0.7s"/></g><g transform="translate(500 508)"><use class="sparkle" href="#sparkle" style="--d:-1.4s"/></g></g>
+        <rect class="focus-ring" x="424" y="522" width="152" height="136" rx="16"/>
         </g>
 
         <!-- ===== Flower beds in front of the wall (gently swaying) ===== -->
@@ -595,7 +600,7 @@
         <svg class="icon" aria-hidden="true"><use href="#i-gate"/></svg>
         <span>Open the gate &amp; step inside</span>
       </button>
-      <button class="stage-tag stage-tag--notice" type="button" data-panel="notices">
+      <button class="stage-tag stage-tag--notice" type="button" data-panel="notices-outside">
         <svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>
         <span>Notice board</span>
       </button>
@@ -625,8 +630,6 @@
       </button>
       <ul id="quicknav-list" class="quicknav__list">
         <li><button type="button" data-panel="programmes">Programmes</button></li>
-        <li><button type="button" data-panel="facilities">Facilities</button></li>
-        <li><button type="button" data-panel="team">Our Team</button></li>
         <li><button type="button" data-panel="admissions">Admissions</button></li>
         <li><button type="button" data-panel="faq">Parent FAQ</button></li>
         <li><button type="button" data-panel="contact" class="is-highlight">Contact</button></li>
@@ -833,6 +836,7 @@
           <rect x="104" y="260" width="22" height="6" fill="#F6D77A"/>
           <circle cx="115" cy="244" r="5" fill="#FFF8E6"/>
         </g>
+        <g class="sparkles" aria-hidden="true"><g transform="translate(28 200)"><use class="sparkle" href="#sparkle" style="--d:0s"/></g><g transform="translate(246 330)"><use class="sparkle" href="#sparkle" style="--d:-0.7s"/></g><g transform="translate(36 470)"><use class="sparkle" href="#sparkle" style="--d:-1.4s"/></g></g>
         <g class="hotspot__tag" transform="translate(136 128)">
           <rect x="-82" y="-22" width="164" height="38" rx="19"/>
           <text y="6">Our story</text>
@@ -873,6 +877,7 @@
         <!-- painted plaque -->
         <rect x="596" y="438" width="108" height="32" rx="16" fill="#FFF6E2" stroke="#C99556" stroke-width="2"/>
         <text class="svg-hand" x="650" y="461" text-anchor="middle" font-size="21" fill="#6B5240">Reception</text>
+        <g class="sparkles" aria-hidden="true"><g transform="translate(536 190)"><use class="sparkle" href="#sparkle" style="--d:0s"/></g><g transform="translate(766 236)"><use class="sparkle" href="#sparkle" style="--d:-0.7s"/></g><g transform="translate(480 378)"><use class="sparkle" href="#sparkle" style="--d:-1.4s"/></g></g>
         <g class="hotspot__tag" transform="translate(600 310)">
           <rect x="-86" y="-22" width="172" height="38" rx="19"/>
           <text y="6">Welcome desk</text>
@@ -880,7 +885,7 @@
       </g>
 
       <!-- ========== HOTSPOT 5 · RECEPTION BELL ========== -->
-      <g class="hotspot hs-bell" data-panel="admissions" role="button" tabindex="0" aria-label="Reception bell: admissions, programmes, fees and enquiries">
+      <g class="hotspot hs-bell" data-panel="programmes" role="button" tabindex="0" aria-label="Reception bell: our programmes, enquiries and facilities">
         <circle cx="768" cy="372" r="48" fill="transparent"/>
         <g class="bell-art" filter="url(#wc-soft)">
           <ellipse cx="768" cy="392" rx="32" ry="7" fill="#A9744B"/>
@@ -893,9 +898,10 @@
           <path d="M806 344 q8 6 6 16"/><path d="M816 334 q14 10 10 30"/>
           <path d="M730 344 q-8 6 -6 16"/><path d="M720 334 q-14 10 -10 30"/>
         </g>
+        <g class="sparkles" aria-hidden="true"><g transform="translate(722 336)"><use class="sparkle" href="#sparkle" style="--d:0s"/></g><g transform="translate(818 346)"><use class="sparkle" href="#sparkle" style="--d:-0.7s"/></g><g transform="translate(768 314)"><use class="sparkle" href="#sparkle" style="--d:-1.4s"/></g></g>
         <g class="hotspot__tag" transform="translate(800 300)">
           <rect x="-104" y="-22" width="208" height="38" rx="19"/>
-          <text y="6">Ring for admissions</text>
+          <text y="6">Ring for programmes</text>
         </g>
       </g>
 
@@ -934,6 +940,7 @@
             <circle cx="935" cy="260" r="4" fill="#C9B6DD"/>
           </g>
         </g>
+        <g class="sparkles" aria-hidden="true"><g transform="translate(838 112)"><use class="sparkle" href="#sparkle" style="--d:0s"/></g><g transform="translate(1026 180)"><use class="sparkle" href="#sparkle" style="--d:-0.7s"/></g><g transform="translate(848 292)"><use class="sparkle" href="#sparkle" style="--d:-1.4s"/></g></g>
         <g class="hotspot__tag" transform="translate(932 70)">
           <rect x="-82" y="-22" width="164" height="38" rx="19"/>
           <text y="6">Notice board</text>
@@ -941,7 +948,7 @@
       </g>
 
       <!-- ========== HOTSPOT 4 · CHILDREN'S ARTWORK WALL ========== -->
-      <g class="hotspot hs-art" data-panel="activities" role="button" tabindex="0" aria-label="Children's artwork wall: learning activities and special days">
+      <g class="hotspot hs-art" data-panel="gallery" role="button" tabindex="0" aria-label="Children's artwork wall: photos of our activities">
         <rect x="1030" y="88" width="166" height="366" fill="transparent"/>
         <rect x="846" y="312" width="176" height="146" fill="transparent"/>
         <!-- frame A: house and sun -->
@@ -997,6 +1004,7 @@
           <use href="#handprint" x="960" y="402" fill="#C9B6DD" transform="rotate(30 960 402)"/>
           <text class="svg-hand" x="934" y="445" text-anchor="middle" font-size="16" fill="#6B5240">Our Sunrise Family</text>
         </g>
+        <g class="sparkles" aria-hidden="true"><g transform="translate(1030 102)"><use class="sparkle" href="#sparkle" style="--d:0s"/></g><g transform="translate(1196 228)"><use class="sparkle" href="#sparkle" style="--d:-0.7s"/></g><g transform="translate(1192 440)"><use class="sparkle" href="#sparkle" style="--d:-1.4s"/></g><g transform="translate(844 326)"><use class="sparkle" href="#sparkle" style="--d:-2.1s"/></g></g>
         <g class="hotspot__tag" transform="translate(1040 482)">
           <rect x="-112" y="-22" width="224" height="38" rx="19"/>
           <text y="6">Children's artwork</text>
@@ -1012,8 +1020,8 @@
       <li><button type="button" data-panel="welcome"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>Welcome desk</span></button></li>
       <li><button type="button" data-panel="notices"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Notice board</span></button></li>
       <li><button type="button" data-panel="story"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Bookshelf · Our story</span></button></li>
-      <li><button type="button" data-panel="activities"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Artwork · Activities</span></button></li>
-      <li><button type="button" data-panel="admissions"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Bell · Admissions</span></button></li>
+      <li><button type="button" data-panel="gallery"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Artwork · Photos</span></button></li>
+      <li><button type="button" data-panel="programmes"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Bell · Programmes</span></button></li>
     </ul>
   </nav>
 </section>
@@ -1035,6 +1043,17 @@
       </button>
     </header>
     <div id="panel-body" class="panel__body"></div>
+
+    <!-- Enlarged photo (used by the artwork wall gallery) -->
+    <div class="lightbox" hidden>
+      <button class="lightbox__close" type="button" data-action="close-lightbox" aria-label="Close photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <figure class="lightbox__frame">
+        <img class="lightbox__img" src="data:," alt="">
+        <figcaption class="lightbox__caption"></figcaption>
+      </figure>
+    </div>
   </div>
 </dialog>
 
@@ -1078,11 +1097,24 @@
     <p><strong>Academic year:</strong> June to March<br><strong>School days:</strong> Monday to Friday, 10:30 AM – 1:00 PM</p>
   </div>
   <div class="note-board" data-render="notices"></div>
-  <p class="soft-note">Dates for these events are not listed on this website. For the latest calendar, holiday list or upcoming events, please message the school on WhatsApp.</p>
+  <p class="soft-note">Dates for these events are not listed on this website. For the latest calendar, holiday list or upcoming events, please ask the school.</p>
   <div class="panel-actions">
-    <button class="btn" type="button" data-panel="contact">Ask on WhatsApp</button>
-    <button class="btn btn--soft" type="button" data-panel="activities">How children learn here</button>
+    <button class="btn" type="button" data-panel="activities"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>How children learn</button>
   </div>
+</template>
+
+<!-- 2b · NOTICE BOARD OUTSIDE ON THE WALL (just the notes, no extra options) -->
+<template id="tpl-notices-outside">
+  <div class="pinned-banner">
+    <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+    <p><strong>Academic year:</strong> June to March<br><strong>School days:</strong> Monday to Friday, 10:30 AM – 1:00 PM</p>
+  </div>
+  <div class="note-board" data-render="notices"></div>
+</template>
+
+<!-- 4 · ARTWORK WALL · PHOTO GALLERY (photos are found automatically, see README) -->
+<template id="tpl-gallery">
+  <div class="polaroid-wall" data-render="gallery"></div>
 </template>
 
 <!-- 3 · BOOKSHELF · OUR STORY -->
@@ -1096,7 +1128,7 @@
   </div>
 
   <figure class="founder-card">
-    <div class="monogram monogram--yellow" aria-hidden="true"><span>MC</span></div>
+    <div data-render="portrait" data-person="0"></div>
     <figcaption>
       <strong class="founder-card__name">Manjula V. Chikkamath</strong>
       <span class="founder-card__role">Founder &amp; Principal</span>
@@ -1124,6 +1156,11 @@
     <svg class="icon icon--large" aria-hidden="true"><use href="#i-heart"/></svg>
     <p><strong>The Sunrise family.</strong> When your child joins Sunrise, your family joins ours. We walk this early journey together — with you, not just for you.</p>
   </div>
+
+  <h3 class="team-heading">Our Team</h3>
+  <p>Sunrise is a small team — and that's exactly what makes it feel like home. Every child here is known and cared for personally.</p>
+  <div data-render="team-photo"></div>
+  <ul class="team-grid" data-render="team"></ul>
 </template>
 
 <!-- 4 · ARTWORK WALL · ACTIVITIES -->
@@ -1152,21 +1189,13 @@
   </ul>
   <p class="soft-note">Every activity is a small adventure — a chance to explore, take part and grow, together.</p>
   <div class="panel-actions">
-    <button class="btn" type="button" data-panel="notices">See the notice board</button>
-    <button class="btn btn--soft" type="button" data-panel="facilities">Our facilities</button>
+    <button class="btn btn--soft" type="button" data-panel="notices"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Back to the notice board</button>
   </div>
 </template>
 
 <!-- 5 · BELL · ADMISSIONS -->
 <template id="tpl-admissions">
   <p class="lead">We'd love to welcome your child to Sunrise. Admissions are simple — and you can ask us anything along the way.</p>
-
-  <h3>Our programmes</h3>
-  <div class="programme-grid" data-render="programmes"></div>
-  <div class="fee-note">
-    <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
-    <p><strong>About the fee amounts:</strong> The amounts shown are the fee amounts provided by the school. Whether they are per month, per term or per year has <em>not yet been confirmed</em> on this website — please confirm the fee period and any payment details directly with the school.</p>
-  </div>
 
   <h3>How to apply</h3>
   <ol class="steps">
@@ -1196,7 +1225,7 @@
 
   <div class="panel-actions">
     <button class="btn" type="button" data-panel="faq">Read the parent FAQ</button>
-    <button class="btn btn--soft" type="button" data-panel="contact">Write an enquiry</button>
+    <button class="btn btn--soft" type="button" data-panel="programmes">See the programmes</button>
   </div>
 </template>
 
@@ -1214,10 +1243,7 @@
     <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="fact__label">Academic year</span><span class="fact__value">June to March</span></li>
     <li class="fact"><svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg><span class="fact__label">Transport</span><span class="fact__value">Auto transport available</span></li>
   </ul>
-  <div class="panel-actions">
-    <button class="btn" type="button" data-panel="admissions">How admissions work</button>
-    <button class="btn btn--soft" type="button" data-panel="contact">Contact us</button>
-  </div>
+  <div data-render="options" data-current="programmes"></div>
 </template>
 
 <!-- QUICK NAV · FACILITIES -->
@@ -1230,38 +1256,7 @@
     <li class="facility"><svg class="icon icon--large" aria-hidden="true"><use href="#i-chair"/></svg><div><h4>Child-friendly furniture</h4><p>Little chairs and tables, sized just right for little learners.</p></div></li>
     <li class="facility"><svg class="icon icon--large" aria-hidden="true"><use href="#i-auto"/></svg><div><h4>Auto transport</h4><p>Auto transport facilities are available. Please contact the school for details.</p></div></li>
   </ul>
-  <div class="panel-actions">
-    <button class="btn" type="button" data-panel="activities">See our activities</button>
-    <button class="btn btn--soft" type="button" data-panel="contact">Ask us a question</button>
-  </div>
-</template>
-
-<!-- QUICK NAV · OUR TEAM -->
-<template id="tpl-team">
-  <p class="lead">Sunrise is a small team — and that's exactly what makes it feel like home. Every child here is known and cared for personally.</p>
-  <ul class="team-grid">
-    <li class="team-card">
-      <div class="monogram monogram--yellow" aria-hidden="true"><span>MC</span></div>
-      <h4>Manjula V. Chikkamath</h4>
-      <p class="team-card__role">Founder &amp; Principal</p>
-      <p>Manjula established Sunrise in 2013 out of a love for children, and leads its nurturing, values-based approach.</p>
-    </li>
-    <li class="team-card">
-      <div class="monogram monogram--blue" aria-hidden="true"><span>P</span></div>
-      <h4>Pooja</h4>
-      <p class="team-card__role">Teacher</p>
-      <p>Pooja guides the children through their day of learning and activities. She has completed her Pre-University education.</p>
-    </li>
-    <li class="team-card">
-      <div class="monogram monogram--pink" aria-hidden="true"><span>L</span></div>
-      <h4>Lakshmi</h4>
-      <p class="team-card__role">Caretaker</p>
-      <p>Lakshmi helps look after the children's everyday needs, so every little one feels comfortable and cared for.</p>
-    </li>
-  </ul>
-  <div class="panel-actions">
-    <button class="btn" type="button" data-panel="story">Read how Sunrise began</button>
-  </div>
+  <div data-render="options" data-current="facilities"></div>
 </template>
 
 <!-- QUICK NAV · PARENT FAQ -->
@@ -1364,6 +1359,7 @@
     </div>
   </form>
   <p class="soft-note">The school does not have an email address — WhatsApp or a phone call is the best way to reach us.</p>
+  <div data-render="options" data-current="contact"></div>
 </template>
 
 <script src="script.js"></script>

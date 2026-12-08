@@ -94,18 +94,77 @@ const NOTICES = [
   { title: "Holiday List", text: "School holidays for the academic year (June to March).", colour: "#F6DAD7", pin: "#E2A23B" }
 ];
 
+// The team, shown at the bottom of "Our Story".
+// "photo" is the start of the picture's file name in the repository
+// (principal.jpeg, teacher.jpeg, caretaker.jpeg — .jpg and .png work too).
+// Until a photo is uploaded, painted initials are shown instead.
+// "face" zooms the round portrait in on the face, for full-length photos:
+//   zoom = how much to enlarge, x / y = where the face is (in %, from the left / from the top).
+//   Remove "face" for a photo that is already a close-up.
+const TEAM = [
+  {
+    photo: "principal",
+    face: { zoom: 2.3, x: 49, y: 40 },
+    initials: "MC",
+    colour: "yellow",
+    name: "Manjula V. Chikkamath",
+    role: "Founder & Principal",
+    about: "Manjula established Sunrise in 2013 out of a love for children, and leads its nurturing, values-based approach."
+  },
+  {
+    photo: "teacher",
+    face: { zoom: 2.3, x: 54, y: 36 },
+    initials: "PS",
+    colour: "blue",
+    name: "Pooja Vishwanath Sunagar",
+    role: "Teacher",
+    about: "Pooja guides the children through their day of learning and activities. She has completed her Pre-University education."
+  },
+  {
+    photo: "caretaker",
+    initials: "LP",
+    colour: "pink",
+    name: "Laxmi Dyaneshwar Pawar",
+    role: "Caretaker",
+    about: "Laxmi helps look after the children's everyday needs, so every little one feels comfortable and cared for."
+  }
+];
+
+// A group photo of the team (team.jpeg), shown above the team cards in "Our Story".
+const TEAM_GROUP_PHOTO = "team";
+
+// Where the website's files live on GitHub. Every other photo uploaded to this
+// repository appears automatically on the children's artwork wall.
+const REPOSITORY = { owner: "lakshitabaid-ship-it", name: "Sunrise-kg-school" };
+
+// Backup list for the artwork wall, used only if GitHub cannot be reached
+// (for example when the site is opened from a computer without internet).
+// New photos do NOT need to be added here — they appear automatically.
+const EXTRA_GALLERY_PHOTOS = [
+  "activity.jpeg", "activity1.jpeg", "activity2.jpeg", "activity3.jpeg",
+  "activity4.jpeg", "activity5.jpeg", "activity6.jpeg", "activity7.jpeg"
+];
+
+// The three side-by-side options at the end of the Programmes page.
+const PROGRAMME_OPTIONS = [
+  { panel: "programmes", label: "Programmes",       icon: "i-star" },
+  { panel: "contact",    label: "Write an enquiry", icon: "i-chat" },
+  { panel: "facilities", label: "Our facilities",   icon: "i-blocks" }
+];
+
 // Every panel: which <template> it uses, its small heading, title and colour.
 const PANELS = {
-  welcome:    { template: "tpl-welcome",    kicker: "The welcome desk",        title: "Welcome to Sunrise",                         accent: "yellow" },
-  notices:    { template: "tpl-notices",    kicker: "The notice board",        title: "Notices & Happenings",                       accent: "sage" },
-  story:      { template: "tpl-story",      kicker: "From the bookshelf",      title: "Our Story: A Little Dream That Grew With Love", accent: "pink" },
-  activities: { template: "tpl-activities", kicker: "The children's artwork wall", title: "Learning Through Play",                  accent: "lavender" },
-  admissions: { template: "tpl-admissions", kicker: "Ding! The reception bell", title: "Admissions",                                accent: "yellow" },
-  programmes: { template: "tpl-programmes", kicker: "Learn · Play · Grow",     title: "Our Programmes",                             accent: "blue" },
-  facilities: { template: "tpl-facilities", kicker: "Around the school",       title: "Our Facilities",                             accent: "sage" },
-  team:       { template: "tpl-team",       kicker: "The people at Sunrise",   title: "Our Team",                                   accent: "peach" },
-  faq:        { template: "tpl-faq",        kicker: "Parent corner",           title: "Parent FAQ",                                 accent: "lavender" },
-  contact:    { template: "tpl-contact",    kicker: "We'd love to hear from you", title: "Contact Us",                              accent: "sage" }
+  welcome:           { template: "tpl-welcome",         kicker: "The welcome desk",           title: "Welcome to Sunrise",                            accent: "yellow" },
+  notices:           { template: "tpl-notices",         kicker: "The notice board",           title: "Notices & Happenings",                          accent: "sage" },
+  "notices-outside": { template: "tpl-notices-outside", kicker: "The notice board outside",   title: "Notices & Happenings",                          accent: "sage" },
+  activities:        { template: "tpl-activities",      kicker: "From the notice board",      title: "How Children Learn",                            accent: "lavender" },
+  story:             { template: "tpl-story",           kicker: "From the bookshelf",         title: "Our Story: A Little Dream That Grew With Love", accent: "pink" },
+  gallery:           { template: "tpl-gallery",         kicker: "The children's artwork wall", title: "Little Moments at Sunrise",                    accent: "peach" },
+  programmes:        { template: "tpl-programmes",      kicker: "Ding! The reception bell",   title: "Our Programmes",                                accent: "blue" },
+  facilities:        { template: "tpl-facilities",      kicker: "Around the school",          title: "Our Facilities",                                accent: "sage" },
+  contact:           { template: "tpl-contact",         kicker: "We'd love to hear from you", title: "Write an Enquiry",                              accent: "sage" },
+  admissions:        { template: "tpl-admissions",      kicker: "How to join Sunrise",        title: "Admissions",                                    accent: "yellow" },
+  faq:               { template: "tpl-faq",             kicker: "Parent corner",              title: "Parent FAQ",                                    accent: "lavender" }
 };
 
 
@@ -124,6 +183,11 @@ const panel = document.getElementById("info-panel");
 const panelKicker = document.getElementById("panel-kicker");
 const panelTitle = document.getElementById("panel-title");
 const panelBody = document.getElementById("panel-body");
+
+const lightbox = document.querySelector(".lightbox");
+const lightboxImage = document.querySelector(".lightbox__img");
+const lightboxCaption = document.querySelector(".lightbox__caption");
+let lastPolaroid = null;         // the photo that was enlarged (focus returns here)
 
 const navToggle = document.querySelector(".quicknav__toggle");
 const navList = document.getElementById("quicknav-list");
@@ -276,6 +340,7 @@ function openPanel(key, opener) {
   panelBody.classList.add("is-fresh");
 
   closeNav();
+  closeLightbox();
   panel.classList.remove("is-closing");
 
   if (!panel.open) {
@@ -319,6 +384,23 @@ function fillDynamicContent(container) {
       Object.keys(CONTACTS).forEach(function (key) {
         slot.appendChild(createContactCard(key));
       });
+    }
+    if (type === "options") {
+      slot.appendChild(createOptionRow(slot.dataset.current));
+    }
+    if (type === "portrait") {
+      slot.appendChild(createPortrait(TEAM[Number(slot.dataset.person)]));
+    }
+    if (type === "team") {
+      TEAM.forEach(function (person) {
+        slot.appendChild(createTeamCard(person));
+      });
+    }
+    if (type === "gallery") {
+      fillGallery(slot);
+    }
+    if (type === "team-photo") {
+      fillTeamPhoto(slot);
     }
   });
 
@@ -390,6 +472,227 @@ function createContactCard(key) {
       </a>
     </div>`;
   return card;
+}
+
+
+// The three options at the end of Programmes / Enquiry / Facilities.
+function createOptionRow(current) {
+  const row = document.createElement("nav");
+  row.className = "option-row";
+  row.setAttribute("aria-label", "Programmes, enquiry and facilities");
+
+  PROGRAMME_OPTIONS.forEach(function (option) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "option";
+    button.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#${option.icon}"/></svg><span>${option.label}</span>`;
+    if (option.panel === current) {
+      button.classList.add("is-current");
+      button.setAttribute("aria-current", "page");
+      button.addEventListener("click", function () {
+        panelBody.scrollTo({ top: 0, behavior: "smooth" });   // already here: go back to the top
+      });
+    } else {
+      button.dataset.panel = option.panel;
+    }
+    row.appendChild(button);
+  });
+  return row;
+}
+
+
+/* ---------------------------------------------------------------------
+   6b. PHOTOS
+   The site asks GitHub which picture files are in the repository, so
+   photos appear on the website as soon as they are uploaded.
+   --------------------------------------------------------------------- */
+
+let photoListRequest = null;
+
+// Returns a list of picture file names, or null if GitHub could not be reached.
+function getRepositoryPhotos() {
+  if (!photoListRequest) {
+    const url = "https://api.github.com/repos/" + REPOSITORY.owner + "/" + REPOSITORY.name + "/contents/";
+    photoListRequest = fetch(url)
+      .then(function (response) {
+        if (!response.ok) throw new Error("GitHub said " + response.status);
+        return response.json();
+      })
+      .then(function (files) {
+        return files
+          .filter(function (file) { return file.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(file.name); })
+          .map(function (file) { return file.name; });
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+  return photoListRequest;
+}
+
+// Photos used for the team (not shown on the artwork wall)
+function isTeamPhoto(fileName) {
+  const keys = TEAM.map(function (person) { return person.photo; }).concat(TEAM_GROUP_PHOTO);
+  const base = fileName.replace(/\.[^.]+$/, "").toLowerCase();
+  return keys.indexOf(base) !== -1;
+}
+
+// Possible file names for e.g. "principal": the real one if GitHub listed it,
+// otherwise the usual spellings to try one after another.
+function teamPhotoCandidates(photos, key) {
+  if (photos === null) return [key + ".jpeg", key + ".jpg", key + ".png"];
+  const found = photos.find(function (name) { return name.toLowerCase().indexOf(key + ".") === 0; });
+  return found ? [found] : [];
+}
+
+// Loads the first file in the list that exists, then calls onFound(img).
+function loadFirstImage(candidates, onFound) {
+  if (candidates.length === 0) return;
+  const img = new Image();
+  img.onload = function () { onFound(img); };
+  img.onerror = function () { loadFirstImage(candidates.slice(1), onFound); };
+  img.src = encodeURIComponent(candidates[0]);
+}
+
+// A round portrait: painted initials first, swapped for the real photo once it loads.
+function createPortrait(person) {
+  const holder = document.createElement("div");
+  holder.className = "portrait";
+  holder.innerHTML = `<div class="monogram monogram--${person.colour}" aria-hidden="true"><span>${person.initials}</span></div>`;
+
+  getRepositoryPhotos().then(function (photos) {
+    loadFirstImage(teamPhotoCandidates(photos, person.photo), function (img) {
+      img.alt = "Photo of " + person.name + ", " + person.role;
+      if (person.face) {
+        // zoom in on the face of a full-length photo
+        img.style.objectPosition = "50% 0";
+        img.style.transformOrigin = person.face.x + "% " + person.face.y + "%";
+        img.style.transform = "scale(" + person.face.zoom + ")";
+      }
+      const frame = document.createElement("span");
+      frame.className = "portrait__photo";
+      frame.appendChild(img);
+      holder.innerHTML = "";
+      holder.appendChild(frame);
+    });
+  });
+  return holder;
+}
+
+// The team group photo (team.jpeg), if one has been uploaded.
+function fillTeamPhoto(slot) {
+  getRepositoryPhotos().then(function (photos) {
+    loadFirstImage(teamPhotoCandidates(photos, TEAM_GROUP_PHOTO), function (img) {
+      img.alt = "The Sunrise team together";
+      const figure = document.createElement("figure");
+      figure.className = "team-photo";
+      figure.appendChild(img);
+      figure.insertAdjacentHTML("beforeend", "<figcaption>The Sunrise team</figcaption>");
+      slot.appendChild(figure);
+    });
+  });
+}
+
+function createTeamCard(person) {
+  const card = document.createElement("li");
+  card.className = "team-card";
+  card.appendChild(createPortrait(person));
+  card.insertAdjacentHTML("beforeend", `
+    <h4>${person.name}</h4>
+    <p class="team-card__role">${person.role}</p>
+    <p>${person.about}</p>`);
+  return card;
+}
+
+// Turns a file name like "sports-day.jpg" into the caption "Sports day".
+// Camera-style names (IMG_2031.jpg, WhatsApp Image…) get no caption.
+function captionFromFileName(fileName) {
+  const words = fileName
+    .replace(/\.[^.]+$/, "")        // remove .jpg
+    .replace(/[-_]+/g, " ")          // dashes and underscores become spaces
+    .replace(/\d+/g, " ")            // remove numbers
+    .replace(/\s+/g, " ")
+    .trim();
+  if (words.length < 3) return "";
+  if (/^(img|dsc|pxl|image|photo|pic|whatsapp|screenshot|wa|activity|activities)\b/i.test(words)) return "";
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function fillGallery(slot) {
+  getRepositoryPhotos().then(function (photos) {
+    let list = photos === null ? [] : photos.filter(function (name) { return !isTeamPhoto(name); });
+    EXTRA_GALLERY_PHOTOS.forEach(function (name) {
+      if (list.indexOf(name) === -1) list.push(name);
+    });
+    list.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+
+    slot.innerHTML = "";
+    if (list.length === 0) {
+      // No photos yet: show a few empty Polaroid frames
+      for (let i = 0; i < 3; i++) slot.appendChild(createEmptyPolaroid(i));
+      return;
+    }
+    list.forEach(function (fileName, index) {
+      slot.appendChild(createPolaroid(fileName, index));
+    });
+  });
+}
+
+const POLAROID_TILTS = [-3, 2.2, -1.5, 3, -2.4, 1.4];
+const TAPE_COLOURS = ["#F6D77A", "#E3A9A9", "#A9BF96", "#B9D4E6", "#C9B6DD", "#F4C29F"];
+
+function createPolaroid(fileName, index) {
+  const caption = captionFromFileName(fileName);
+  const polaroid = document.createElement("button");
+  polaroid.type = "button";
+  polaroid.className = "polaroid";
+  polaroid.dataset.action = "enlarge-photo";
+  polaroid.style.setProperty("--tilt", POLAROID_TILTS[index % POLAROID_TILTS.length] + "deg");
+  polaroid.style.setProperty("--tape", TAPE_COLOURS[index % TAPE_COLOURS.length]);
+  polaroid.setAttribute("aria-label", "Enlarge photo" + (caption ? ": " + caption : " " + (index + 1)));
+
+  const img = document.createElement("img");
+  img.src = encodeURIComponent(fileName);
+  img.alt = caption || "Children at Sunrise during an activity";
+  img.loading = "lazy";
+  img.onerror = function () { polaroid.remove(); };   // skip a file that can't be shown
+
+  const label = document.createElement("span");
+  label.className = "polaroid__caption";
+  label.textContent = caption;
+
+  polaroid.appendChild(img);
+  polaroid.appendChild(label);
+  return polaroid;
+}
+
+function createEmptyPolaroid(index) {
+  const icons = ["i-palette", "i-music", "i-ball"];
+  const frame = document.createElement("div");
+  frame.className = "polaroid polaroid--empty";
+  frame.style.setProperty("--tilt", POLAROID_TILTS[index] + "deg");
+  frame.style.setProperty("--tape", TAPE_COLOURS[index]);
+  frame.innerHTML = `
+    <span class="polaroid__blank"><svg class="icon" aria-hidden="true"><use href="#${icons[index]}"/></svg></span>
+    <span class="polaroid__caption">Photos coming soon</span>`;
+  return frame;
+}
+
+// Show one photo large, on top of the gallery.
+function openLightbox(polaroid) {
+  const img = polaroid.querySelector("img");
+  lastPolaroid = polaroid;
+  lightboxImage.src = img.src;
+  lightboxImage.alt = img.alt;
+  lightboxCaption.textContent = polaroid.querySelector(".polaroid__caption").textContent;
+  lightbox.hidden = false;
+  lightbox.querySelector(".lightbox__close").focus();
+}
+
+function closeLightbox() {
+  if (lightbox.hidden) return;
+  lightbox.hidden = true;
+  if (lastPolaroid && document.contains(lastPolaroid)) lastPolaroid.focus();
 }
 
 
@@ -532,6 +835,14 @@ document.addEventListener("click", function (event) {
     if (action === "enter") enterSchool();
     if (action === "leave") goBackOutside();
     if (action === "close-panel") closePanel();
+    if (action === "enlarge-photo") openLightbox(actionTrigger);
+    if (action === "close-lightbox") closeLightbox();
+    return;
+  }
+
+  // Clicking the dark area around an enlarged photo closes it
+  if (event.target === lightbox) {
+    closeLightbox();
     return;
   }
 
@@ -553,8 +864,13 @@ document.addEventListener("keydown", function (event) {
 });
 
 // Escape key on the panel: close it with our gentle animation.
+// (If a photo is enlarged, Escape closes just the photo first.)
 panel.addEventListener("cancel", function (event) {
   event.preventDefault();
+  if (!lightbox.hidden) {
+    closeLightbox();
+    return;
+  }
   closePanel();
 });
 
@@ -590,6 +906,7 @@ if (typeof reduceMotion.addEventListener === "function") {
    START
    --------------------------------------------------------------------- */
 buildBunting();
+getRepositoryPhotos();          // start looking for photos early, so panels open instantly
 updateClock();
 setInterval(updateClock, 20000);
 applyMotionPreference();
